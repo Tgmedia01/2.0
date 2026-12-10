@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><style>
-.i{fill:none;stroke:#141414;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
-.t{stroke-width:2.2}
-.r{fill:none;stroke:#D3281F;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
-.rf{fill:#D3281F;stroke:none}
-.f{fill:#141414;stroke:none}
-.p{fill:#fbfaf7}</style><filter id="hand" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#hand)" transform="rotate(28 200 200)">
-<path class="i p" d="M40 188 H240 Q250 188 250 196 V204 Q250 212 240 212 H40 Q30 212 30 200 Q30 188 40 188 Z"/>
-<path class="i t" d="M60 194 V206 M76 194 V206 M92 194 V206 M108 194 V206"/>
-<path class="i p" d="M250 192 H272 V208 H250"/>
-<path class="i p" d="M272 196 H318 Q352 200 372 168 L330 206 L272 206 Z"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><path class="kd-c" d="M20 200 H384"/><path class="kd-o kd-p" d="M36 193 H236 L246 195 V205 L236 207 H36 Q28 207 28 200 Q28 193 36 193 Z"/><clipPath id="kh"><rect x="70" y="193" width="80" height="14"/></clipPath><path class="kd-d" clip-path="url(#kh)" d="M56 207 L70 193 M60 207 L74 193 M64 207 L78 193 M68 207 L82 193 M72 207 L86 193 M76 207 L90 193 M80 207 L94 193 M84 207 L98 193 M88 207 L102 193 M92 207 L106 193 M96 207 L110 193 M100 207 L114 193 M104 207 L118 193 M108 207 L122 193 M112 207 L126 193 M116 207 L130 193 M120 207 L134 193 M124 207 L138 193 M128 207 L142 193 M132 207 L146 193 M136 207 L150 193 M140 207 L154 193 M144 207 L158 193 M148 207 L162 193 M152 207 L166 193 M156 207 L170 193 M160 207 L174 193 "/><path class="kd-d" d="M70 193 V207 M150 193 V207"/><path class="kd-o kd-p" d="M246 196 H262 V204 H246"/><path class="kd-o kd-p" d="M262 196.5 H318 Q356 196 376 178 Q370 196 352 204 H262 Z"/><path class="kd-d" d="M282 200 H312"/><path class="kd-m" d="M28 212 V248 M376 212 V248"/><path class="kd-m" d="M28 244 H376 M25 247 L31 241 M373 247 L379 241"/><rect class="kd-bg" x="189.9" y="238" width="24.200000000000003" height="12"/><text class="kd-x" x="202.0" y="247.4" text-anchor="middle">160</text><circle class="kd-f" cx="352" cy="196" r="1.8"/><path class="kd-m" d="M352 196 L330 150 H308"/><text class="kd-x" x="305" y="153.4" text-anchor="end">No. 10</text></svg>

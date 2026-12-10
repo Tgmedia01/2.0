@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><style>
-.i{fill:none;stroke:#141414;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
-.t{stroke-width:2.2}
-.r{fill:none;stroke:#D3281F;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
-.rf{fill:#D3281F;stroke:none}
-.f{fill:#141414;stroke:none}
-.p{fill:#fbfaf7}</style><filter id="hand" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#hand)">
-<path class="i p" d="M104 80 L300 64 Q310 63 311 73 L318 232 L118 248 L96 90 Q95 81 104 80 Z"/>
-<path class="i t" d="M114 96 L296 82 L302 222 L130 236 Z"/>
-<path class="i p" d="M118 248 L318 232 L370 300 L150 320 Z"/>
-<path class="i t" d="M150 266 L310 254 M158 278 L320 266 M166 290 L330 278 M230 304 L282 300"/>
-<g class="i t"><path d="M160 150 h28 M174 150 v40"/><path d="M220 150 q-18 0 -18 20 q0 20 18 20 h8 v-16 h-10"/><path d="M240 190 v-40 l14 22 l14 -22 v40"/></g>
-<circle class="rf" cx="278" cy="186" r="5"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><path class="kd-o kd-p" d="M110 70 L298 58 Q306 58 306 66 L314 228 L120 240 L102 80 Q101 71 110 70 Z"/><path class="kd-d" d="M118 84 L294 72 L300 216 L132 228 Z"/><path class="kd-o kd-p" d="M120 240 L314 228 L370 300 L152 318 Z"/><path class="kd-d" d="M137.8 247.4 L306.7 234.6"/><path class="kd-d" d="M141.4 255.9 L312.9 242.6"/><path class="kd-d" d="M144.9 264.5 L319.0 250.5"/><path class="kd-d" d="M148.4 273.1 L325.2 258.4"/><path class="kd-d" d="M151.9 281.7 L331.4 266.3"/><path class="kd-d" d="M137.8 247.4 L151.9 281.7"/><path class="kd-d" d="M151.7 246.4 L165.8 280.7"/><path class="kd-d" d="M165.5 245.4 L179.6 279.7"/><path class="kd-d" d="M179.3 244.4 L193.4 278.7"/><path class="kd-d" d="M193.2 243.4 L207.3 277.7"/><path class="kd-d" d="M207.0 242.4 L221.1 276.7"/><path class="kd-d" d="M220.8 241.4 L234.9 275.7"/><path class="kd-d" d="M234.7 240.4 L248.8 274.7"/><path class="kd-d" d="M248.5 239.4 L262.6 273.7"/><path class="kd-d" d="M262.3 238.4 L276.4 272.7"/><path class="kd-d" d="M276.2 237.4 L290.3 271.7"/><path class="kd-d" d="M290.0 236.4 L304.1 270.7"/><path class="kd-d" d="M303.8 235.4 L317.9 269.7"/><path class="kd-d" d="M222 296 L286 291 L292 304 L228 309 Z"/><g transform="rotate(-3.6 210 150)"><svg class="kd-logo" x="152" y="132" width="112" height="36" viewBox="0 0 381.79 122.47"><use href="#tgm"/></svg><circle class="kd-rf" cx="270" cy="163" r="3.6"/></g></svg>

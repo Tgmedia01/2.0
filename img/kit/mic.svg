@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><style>
-.i{fill:none;stroke:#141414;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
-.t{stroke-width:2.2}
-.r{fill:none;stroke:#D3281F;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
-.rf{fill:#D3281F;stroke:none}
-.f{fill:#141414;stroke:none}
-.p{fill:#fbfaf7}</style><filter id="hand" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#hand)" transform="rotate(-30 200 200)">
-<circle class="i p" cx="200" cy="96" r="58"/>
-<clipPath id="mc"><circle cx="200" cy="96" r="56"/></clipPath>
-<g clip-path="url(#mc)" class="i t"><path d="M120 60 L280 140 M120 80 L280 160 M120 40 L280 120 M120 100 L280 180 M120 20 L280 100 M280 60 L120 140 M280 80 L120 160 M280 40 L120 120 M280 100 L120 180 M280 20 L120 100"/></g>
-<path class="i p" d="M150 146 H250 L236 170 H164 Z"/>
-<path class="i p" d="M168 170 H232 L218 330 Q216 340 200 340 Q184 340 182 330 Z"/><path class="i t" d="M190 300 H210"/></g>
-<path class="i" d="M286 330 C 300 360, 340 350, 360 380" filter="url(#hand)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><path class="kd-c" d="M200 20 V384"/><clipPath id="mg"><circle cx="200" cy="100" r="56"/></clipPath><circle class="kd-o kd-p" cx="200" cy="100" r="58"/><path class="kd-d" clip-path="url(#mg)" d="M76 40 L196 160 M324 40 L204 160 M84 40 L204 160 M316 40 L196 160 M92 40 L212 160 M308 40 L188 160 M100 40 L220 160 M300 40 L180 160 M108 40 L228 160 M292 40 L172 160 M116 40 L236 160 M284 40 L164 160 M124 40 L244 160 M276 40 L156 160 M132 40 L252 160 M268 40 L148 160 M140 40 L260 160 M260 40 L140 160 M148 40 L268 160 M252 40 L132 160 M156 40 L276 160 M244 40 L124 160 M164 40 L284 160 M236 40 L116 160 M172 40 L292 160 M228 40 L108 160 M180 40 L300 160 M220 40 L100 160 M188 40 L308 160 M212 40 L92 160 M196 40 L316 160 M204 40 L84 160 M204 40 L324 160 M196 40 L76 160 "/><path class="kd-o kd-p" d="M146 150 H254 L242 176 H158 Z"/><path class="kd-d" d="M150 160 H250"/><path class="kd-o kd-p" d="M162 176 H238 L222 338 H178 Z"/><path class="kd-o kd-p" d="M178 338 H222 V356 H178 Z"/><path class="kd-d" d="M178 346 H222"/><circle class="kd-d" cx="192" cy="366" r="2"/><circle class="kd-d" cx="208" cy="366" r="2"/><circle class="kd-d" cx="200" cy="372" r="2"/><circle class="kd-f" cx="170" cy="300" r="1.8"/><path class="kd-m" d="M170 300 L120 300 H98"/><text class="kd-x" x="95" y="303.4" text-anchor="end">XLR</text><circle class="kd-f" cx="236" cy="72" r="1.8"/><path class="kd-m" d="M236 72 L300 52 H322"/><text class="kd-x" x="325" y="55.4" text-anchor="start">Cardioid</text></svg>

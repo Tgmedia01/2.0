@@ -552,8 +552,8 @@ body{background:var(--paper);color:var(--ink)}
 .loader.is-in .kit{opacity:1}
 .loader.is-kitout .kit{opacity:0;transition:opacity .2s}
 .kit__stage{position:relative;width:min(300px,68vw);aspect-ratio:1}
-.kit__stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;visibility:hidden}
-.kit__stage img.on{visibility:visible;animation:kit-pop .22s cubic-bezier(.2,.9,.3,1)}
+.kit__stage>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;visibility:hidden}
+.kit__stage>.on{visibility:visible;animation:kit-pop .22s cubic-bezier(.2,.9,.3,1)}
 @keyframes kit-pop{from{transform:scale(.94) rotate(-2deg)}to{transform:none}}
 .kit__cap{width:min(300px,68vw);display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;font-family:H,Arial,sans-serif}
 .kit__num{grid-row:1 / 3;font:500 12px/1.2 H,Arial,sans-serif;font-variant-numeric:tabular-nums;opacity:.7;min-width:4.2em}
@@ -581,3 +581,21 @@ body{background:var(--paper);color:var(--ink)}
 .loader.is-stop .loader__pen{opacity:1}
 .loader.is-out .loader__end{transform:translateY(-6vh);transition:transform .95s cubic-bezier(.7,0,.2,1)}
 @media (min-width:901px){.kit__stage,.kit__cap{width:360px}.loader__mark{width:280px}.loader__stop{width:16px;height:16px}}
+
+/* the kit: technical drawings, with hairlines, centre lines and real dimensions */
+.kit svg{display:block;width:100%;height:100%;overflow:visible}
+.kit .kd-o{fill:none;stroke:var(--f,#141414);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.kit .kd-d{fill:none;stroke:var(--f,#141414);stroke-width:.9;stroke-linejoin:round;stroke-linecap:round}
+.kit .kd-m{fill:none;stroke:var(--f,#141414);stroke-width:.7;opacity:.75}
+.kit .kd-c{fill:none;stroke:var(--f,#141414);stroke-width:.6;stroke-dasharray:14 3 2 3;opacity:.55}
+.kit .kd-r{fill:none;stroke:#D3281F;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.kit .kd-rf{fill:#D3281F;stroke:none}
+.kit .kd-f{fill:var(--f,#141414);stroke:none}
+.kit .kd-p{fill:var(--g,#F2EFE7)}
+.kit .kd-bg{fill:var(--g,#F2EFE7);stroke:none}
+.kit .kd-x{fill:var(--f,#141414);stroke:none;font:500 9.5px/1 H,Arial,sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.kit .kd-s{font-size:7.5px;letter-spacing:.06em}
+.kit .kd-mid{font-size:13px;font-weight:700;letter-spacing:.04em}
+.kit .kd-big{font-size:30px;font-weight:700;letter-spacing:-.03em}
+.kit .kd-screen{font-size:40px;font-weight:800;letter-spacing:-.05em}
+.kit .kd-logo{fill:var(--f,#141414)}

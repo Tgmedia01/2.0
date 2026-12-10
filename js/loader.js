@@ -1,5 +1,5 @@
 /* Pre-loader: the kit.
-   A flick through a creative director's kit, half photographed, half drawn in ink: the pencil,
+   A flick through a creative director's kit, half photographed, half in technical drawings: the pencil,
    the camera, the loupe, the decks, the drum machine, the espresso. Each gets its name and a line.
    Then the TGM is pressed into the paper, like letterpress: made of whatever the job needs. Once per visit; click or press a key to skip.
    Reduced motion: the mark and its full stop, briefly, then away. */
@@ -55,9 +55,18 @@
 
   const stage = el.querySelector('.kit__stage');
   const num = el.querySelector('[data-num]'), name = el.querySelector('[data-name]'), line = el.querySelector('[data-line]');
+  // photographs as images; drawings inline, so they use the page's type and colours
+  const ready = [];
   const imgs = KIT.map(([f]) => {
-    const i = new Image(); i.src = R + f; i.alt = ''; i.decoding = 'async';
-    stage.appendChild(i); return i;
+    let el;
+    if (f.endsWith('.svg')) {
+      el = document.createElement('div'); el.className = 'kit__svg';
+      ready.push(fetch(R + f).then((r) => r.text()).then((s) => { el.innerHTML = s; }).catch(() => {}));
+    } else {
+      el = new Image(); el.src = R + f; el.alt = ''; el.decoding = 'async';
+      ready.push(el.decode ? el.decode().catch(() => {}) : Promise.resolve());
+    }
+    stage.appendChild(el); return el;
   });
   const show = (k) => {
     imgs.forEach((im, j) => im.classList.toggle('on', j === k));
@@ -78,7 +87,7 @@
       step('is-out'); await wait(120); finish(); return;
     }
     // the first few need to be ready; the rest arrive while they play
-    await Promise.race([Promise.all(imgs.slice(0, 6).map((i) => i.decode ? i.decode().catch(() => {}) : 0)), wait(800)]);
+    await Promise.race([Promise.all(ready.slice(0, 6)), wait(900)]);
     step('is-in');
     for (let k = 0; k < N && !skip; k++) {
       show(k);

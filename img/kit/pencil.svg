@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><style>
-.i{fill:none;stroke:#141414;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
-.t{stroke-width:2.2}
-.r{fill:none;stroke:#D3281F;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
-.rf{fill:#D3281F;stroke:none}
-.f{fill:#141414;stroke:none}
-.p{fill:#fbfaf7}</style><filter id="hand" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#hand)" transform="rotate(-35 200 200)">
-<path class="i p" d="M70 182 H300 L352 200 L300 218 H70 Z"/><path class="i t" d="M70 194 H300 M70 206 H300"/>
-<path class="i" d="M300 182 L300 218"/><path class="f" d="M336 194.5 L352 200 L336 205.5 Z"/>
-<path class="i p" d="M44 180 H70 V220 H44 Z"/><path class="i t" d="M52 180 V220 M60 180 V220"/>
-<path class="i p" d="M44 182 H30 Q20 182 20 192 V208 Q20 218 30 218 H44"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><path class="kd-c" d="M14 200 H356"/><path class="kd-o kd-p" d="M64 189 H296 L340 200 L296 211 H64 Z"/><path class="kd-d" d="M64 195.5 H296 M64 204.5 H296"/><path class="kd-d" d="M296 189 Q300 192 296 195.5 Q300 200 296 204.5 Q300 208 296 211"/><path class="kd-f" d="M327 196.8 L340 200 L327 203.2 Z"/><path class="kd-o kd-p" d="M44 188 H64 V212 H44 Z"/><path class="kd-d" d="M49 188 V212 M54 188 V212 M59 188 V212"/><path class="kd-o kd-p" d="M44 189.5 H34 Q26 189.5 26 197 V203 Q26 210.5 34 210.5 H44"/><path class="kd-m" d="M26 214 V244 M340 214 V244"/><path class="kd-m" d="M26 240 H340 M23 243 L29 237 M337 243 L343 237"/><rect class="kd-bg" x="170.9" y="234" width="24.200000000000003" height="12"/><text class="kd-x" x="183.0" y="243.4" text-anchor="middle">175</text><path class="kd-m" d="M344 189 H376 M344 211 H376"/><path class="kd-m" d="M372 189 V211 M369 192 L375 186 M369 214 L375 208"/><g transform="rotate(-90 372 200.0)"><rect class="kd-bg" x="365.3" y="194.0" width="13.4" height="12"/><text class="kd-x" x="372" y="203.4" text-anchor="middle">7</text></g><circle class="kd-f" cx="312" cy="196" r="1.8"/><path class="kd-m" d="M312 196 L300 150 H278"/><text class="kd-x" x="275" y="153.4" text-anchor="end">HB</text></svg>

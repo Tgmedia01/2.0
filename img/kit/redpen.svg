@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><style>
-.i{fill:none;stroke:#141414;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
-.t{stroke-width:2.2}
-.r{fill:none;stroke:#D3281F;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
-.rf{fill:#D3281F;stroke:none}
-.f{fill:#141414;stroke:none}
-.p{fill:#fbfaf7}</style><filter id="hand" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#hand)" transform="rotate(38 200 200)">
-<path class="r p" d="M40 186 H270 L330 200 L270 214 H40 Q28 214 28 200 Q28 186 40 186 Z"/>
-<path class="r" d="M60 186 V176 H160 V186"/><path class="r" d="M270 186 V214"/><path class="r" d="M90 186 V214"/></g>
-<path class="r" d="M70 330 C 120 300, 160 350, 210 320 S 290 310, 330 330" filter="url(#hand)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><path class="kd-c" d="M14 190 H386"/><path class="kd-r kd-p" d="M44 180 H270 L330 190 L270 200 H44 Q34 200 34 190 Q34 180 44 180 Z"/><path class="kd-r" d="M64 180 V170 H168 Q174 170 174 176 V180"/><path class="kd-r" d="M270 180 V200 M96 180 V200"/><path class="kd-rf" d="M318 188 L330 190 L318 192 Z"/><path class="kd-r" d="M150 250 H330"/><circle class="kd-rf" cx="336" cy="250" r="3"/></svg>

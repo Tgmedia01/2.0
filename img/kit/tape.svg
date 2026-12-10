@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><style>
-.i{fill:none;stroke:#141414;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
-.t{stroke-width:2.2}
-.r{fill:none;stroke:#D3281F;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
-.rf{fill:#D3281F;stroke:none}
-.f{fill:#141414;stroke:none}
-.p{fill:#fbfaf7}</style><filter id="hand" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#hand)">
-<ellipse class="i p" cx="180" cy="190" rx="110" ry="100"/><path class="i" d="M70 190 V232 A110 100 0 0 0 290 232 V190"/>
-<ellipse class="i p" cx="180" cy="190" rx="58" ry="52"/><path class="i t" d="M122 190 V214 A58 52 0 0 0 238 214"/>
-<path class="i p" d="M276 260 L350 320 L340 332 L330 326 L326 340 L314 334 L250 284 Z"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><path class="kd-c" d="M60 182 H300 M180 62 V302"/><circle class="kd-o kd-p" cx="180" cy="182" r="108"/><circle class="kd-d" cx="180" cy="182" r="98"/><circle class="kd-d" cx="180" cy="182" r="88"/><circle class="kd-d" cx="180" cy="182" r="78"/><circle class="kd-o kd-p" cx="180" cy="182" r="62"/><circle class="kd-d" cx="180" cy="182" r="54"/><path class="kd-c" d="M60 182 H300 M180 62 V302"/><path class="kd-o kd-p" d="M180 290 L330 290 L334 296 L338 290 L342 298 L346 290 L350 296 V326 H180 Z" transform="rotate(-8 180 290)"/><path class="kd-m" d="M246 120 H274 M246 244 H274"/><path class="kd-m" d="M270 120 V244 M267 123 L273 117 M267 247 L273 241"/><g transform="rotate(-90 270 182.0)"><rect class="kd-bg" x="255.2" y="176.0" width="29.6" height="12"/><text class="kd-x" x="270" y="185.4" text-anchor="middle">Ø 76</text></g></svg>

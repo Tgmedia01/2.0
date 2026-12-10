@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><style>
-.i{fill:none;stroke:#141414;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
-.t{stroke-width:2.2}
-.r{fill:none;stroke:#D3281F;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
-.rf{fill:#D3281F;stroke:none}
-.f{fill:#141414;stroke:none}
-.p{fill:#fbfaf7}</style><filter id="hand" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#hand)" transform="rotate(-48 200 200)">
-<path class="i p" d="M60 176 H270 V224 H60 Q46 224 46 210 V190 Q46 176 60 176 Z"/>
-<path class="i p" d="M270 180 H300 L318 190 V210 L300 220 H270"/><path class="i p" d="M318 192 L338 196 V204 L318 208"/>
-<path class="i t" d="M120 176 V224 M140 176 V224"/><path class="i t" d="M160 192 H240"/></g>
-<path class="i" d="M300 112 C 320 160, 290 200, 330 240" filter="url(#hand)" style="stroke-width:9;opacity:.9"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><path class="kd-c" d="M16 200 H384"/><path class="kd-o kd-p" d="M40 186 H250 V214 H40 Q30 214 30 204 V196 Q30 186 40 186 Z"/><path class="kd-d" d="M60 186 V214 M66 186 V214"/><path class="kd-o kd-p" d="M250 184 H318 L332 192 V208 L318 216 H250 Z"/><path class="kd-o kd-p" d="M258 176 H306 Q312 176 312 182 V184 H258 Z"/><path class="kd-o kd-p" d="M332 193 L356 196 L360 204 L332 207"/><path class="kd-d" d="M110 194 H200 M110 206 H170"/><circle class="kd-f" cx="354" cy="198" r="1.8"/><path class="kd-m" d="M354 198 L340 150 H318"/><text class="kd-x" x="315" y="153.4" text-anchor="end">Chisel</text><path class="kd-m" d="M30 220 V248 M360 220 V248"/><path class="kd-m" d="M30 244 H360 M27 247 L33 241 M357 247 L363 241"/><rect class="kd-bg" x="182.9" y="238" width="24.200000000000003" height="12"/><text class="kd-x" x="195.0" y="247.4" text-anchor="middle">138</text></svg>
