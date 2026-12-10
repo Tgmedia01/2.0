@@ -3,7 +3,7 @@
    Every handwritten line starts from a red dot. The dot also travels between screens. */
 @font-face{font-family:H;src:url(../fonts/inter-tight-latin-wght.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Pen;src:url(../fonts/covered-by-your-grace.woff2) format("woff2");font-display:swap}
-:root{--paper:#F1EEE8;--ink:#111111;--stone:#D8D2C6;--red:#E4231B;--pen:"scribo-regular",Pen,cursive;--m:clamp(18px,2.6vw,44px)}
+:root{--paper:#F1EEE8;--ink:#111111;--stone:#D8D2C6;--red:#E4231B;--pen:Pen,cursive;--m:clamp(18px,2.6vw,44px)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font:16px/1.45 H,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;background:var(--paper);color:var(--ink)}

@@ -35,7 +35,7 @@
     ['turntable.webp', 'Turntable', 'The other desk.', 'p'],
     ['scalpel.svg', 'Scalpel', 'Cut it. Then cut it again.', 'c'],
     ['instant.webp', 'Instant camera', 'Proof, instantly.', 'p'],
-    ['type.svg', 'Metal type', 'Type, the heavy way.', 'p'],
+    ['type.svg', 'Metal type', 'Type, the heavy way.', 'k'],
     ['mixer.webp', 'Mixer', 'Balance, mostly.', 'p'],
     ['marker.svg', 'Marker', 'Thick line, quick decision.', 'p'],
     ['cassette.webp', 'Cassette', 'Side A: ideas. Side B: better ones.', 'r'],
@@ -44,7 +44,7 @@
     ['clapper.svg', 'Clapperboard', 'Take two.', 'p'],
     ['mic.svg', 'Microphone', 'One, two.', 'b'],
     ['cdj.webp', 'Decks', 'Reading the room.', 'p'],
-    ['rule.svg', 'Rule', 'Straight lines, mostly.', 'p'],
+    ['rule.svg', 'Rule', 'Straight lines, mostly.', 'k'],
     ['tape.svg', 'Masking tape', 'Holds the moodboard together.', 'p'],
     ['laptop.svg', 'Laptop', 'Where it all ends up.', 'c'],
     ['redpen.svg', 'Red pen', 'Notes.', 'p'],
@@ -68,8 +68,15 @@
     }
     stage.appendChild(el); return el;
   });
+  const crop = el.querySelector('.crop'), runLine = el.querySelector('.kit__run i');
+  // the crop marks sit round whatever is being looked at
+  const frameTo = (r, pad) => Object.assign(crop.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px' });
+  const rnd = (a, b) => a + Math.random() * (b - a);
   const show = (k) => {
     imgs.forEach((im, j) => im.classList.toggle('on', j === k));
+    // flicked by hand: never quite square
+    const im = imgs[k]; im.style.setProperty('--r', rnd(-3.2, 3.2).toFixed(2) + 'deg'); im.style.setProperty('--x', rnd(-7, 7).toFixed(1) + 'px'); im.style.setProperty('--y', rnd(-5, 5).toFixed(1) + 'px');
+    runLine.style.transform = `scaleX(${(k + 1) / N})`;
     const [, n, l, g] = KIT[k];
     num.textContent = pad(k + 1) + ' / ' + N; name.textContent = n; line.textContent = l;
     el.dataset.g = g;
@@ -88,6 +95,7 @@
     }
     // the first few need to be ready; the rest arrive while they play
     await Promise.race([Promise.all(ready.slice(0, 6)), wait(900)]);
+    frameTo(stage.getBoundingClientRect(), 14);
     step('is-in');
     for (let k = 0; k < N && !skip; k++) {
       show(k);
@@ -95,9 +103,12 @@
       const left = N - 1 - k;
       await wait(k === 0 ? 420 : left === 0 ? 620 : left === 1 ? 260 : left === 2 ? 180 : 115);
     }
-    step('is-kitout');          // the kit clears
+    step('is-kitout');          // the kit clears, and the crop marks close in on where the mark will land
     el.dataset.g = 'p';
-    await wait(skip ? 80 : 260);
+    { const a = el.querySelector('.loader__mark').getBoundingClientRect(), b = el.querySelector('.loader__pen').getBoundingClientRect();
+      const l = Math.min(a.left, b.left), tp = Math.min(a.top, b.top);
+      frameTo({ left: l, top: tp, width: Math.max(a.right, b.right) - l, height: Math.max(a.bottom, b.bottom) - tp }, 24); }
+    await wait(skip ? 120 : 520);
     step('is-mark');            // the TGM is pressed into the paper
     await wait(skip ? 300 : 620);
     step('is-stop');            // full stop

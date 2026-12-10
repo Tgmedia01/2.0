@@ -9,6 +9,9 @@
   const html = document.documentElement;
   const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (motion) html.classList.add('zoom');
+  // on phones the screens stack tall, so the full stops stay where they are
+  const narrow = matchMedia('(max-width:700px)').matches;
+  if (narrow) html.classList.add('fs-off');
   const NS = 'http://www.w3.org/2000/svg';
   const R = (a, b) => a + Math.random() * (b - a);
 
@@ -40,7 +43,7 @@
       if (kind === 'under') { const y = b.y + b.h * .96; t = path(svg, `M${b.x - 4},${y} Q${b.x + b.w / 2},${y + R(-2, 6)} ${b.x + b.w + 8},${y + R(-3, 3)}`, 600, t) + 150; return; }
       if (kind === 'note') {
         const from = el.dataset.from && screen.querySelector(el.dataset.from);
-        if (from) {
+        if (from && !narrow) {
           const f = box(from, screen), sx = f.x + f.w / 2, sy = f.y + f.h / 2;
           let ex = b.x - 10, ey = b.y + b.h * .55, mx, my;
           if (ex >= sx - 8) { mx = (sx + ex) / 2 + R(-20, 20); my = Math.max(sy, ey) + Math.abs(ex - sx) * .18; }
@@ -76,7 +79,7 @@
   addEventListener('scroll', tint, { passive: true }); tint();
 
   // the travelling full stop
-  if (!motion) return;
+  if (!motion || narrow) return;
   const anchors = screens.map((s) => s.querySelector('.stop.anchor'));
   if (anchors.filter(Boolean).length < 1) return;
   const fs = document.createElement('i'); fs.className = 'fs'; fs.setAttribute('aria-hidden', 'true'); document.body.appendChild(fs);
