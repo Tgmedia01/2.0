@@ -1,8 +1,8 @@
-/* Pre-loader: crate digging.
-   A crate of twelve-inches, flicked through fast. Every sleeve is TGMEDIA: the sites, Tom,
-   the TGM in each of the site's materials, the palette, the notes. The dig stops on TGM 001,
-   the record comes up out of its sleeve, the crate drops away, and the record lands as the
-   full stop after the TGM. Then the page lifts in. Once per visit; click or press a key to skip.
+/* Pre-loader: the kit.
+   A flick through a creative director's kit, every piece cast in the site's own materials
+   (plaster, lacquer, chrome, rubber, cobalt): the pencil, the loupe, the swatches, the camera,
+   the decks, the drum machine, the espresso. Each gets its name and a line. Then the TGM:
+   made of whatever the job needs. Once per visit; click or press a key to skip.
    Reduced motion: the mark and its full stop, briefly, then away. */
 (() => {
   const root = document.documentElement;
@@ -22,114 +22,81 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const loaded = new Promise((r) => { if (document.readyState === 'complete') r(); else addEventListener('load', r, { once: true }); });
   const step = (cls) => el.classList.add(cls);
-  const R = (root.dataset.root || '') + 'img/crate/';
+  const R = (root.dataset.root || '') + 'img/tools/';
 
-  // the catalogue, front of the crate first
-  const CRATE = [
-    ['02', 'TGM 002', 'Chrome', '#2A44D6'],
-    ['03', 'TGM 003', 'Alpine MI', '#F4D2DC'],
-    ['04', 'TGM 004', 'Tom.', '#141414'],
-    ['05', 'TGM 005', 'Plaster', '#D3281F'],
-    ['06', 'TGM 006', 'Bar Studios', '#F2EFE7'],
-    ['07', 'TGM 007', 'Gone raving', '#141414'],
-    ['08', 'TGM 008', 'Lacquer', '#F4D2DC'],
-    ['09', 'TGM 009', 'Purple Granite', '#D3281F'],
-    ['10', 'TGM 010', 'Warwick, since 2019', '#F2EFE7'],
-    ['11', 'TGM 011', 'Lightfoot', '#2A44D6'],
-    ['12', 'TGM 012', 'Lemon', '#141414'],
-    ['13', 'TGM 013', 'The room', '#141414'],
-    ['14', 'TGM 014', 'Cornerstone', '#F2EFE7'],
-    ['15', 'TGM 015', 'Rubber', '#2A44D6'],
-    ['16', 'TGM 016', 'Made by hand', '#F4D2DC'],
-    ['17', 'TGM 017', 'The palette', '#F2EFE7'],
-    ['18', 'TGM 018', 'The Hair Room', '#FED141'],
-    ['19', 'TGM 019', 'Notes', '#D3281F'],
-    ['001', 'TGM 001', 'Creative direction / Art direction', '#141414'],
+  // the kit: file, name, line, ground (p paper, b blush, c cobalt, r cherry)
+  const KIT = [
+    ['pencil', 'Pencil', 'Where every job starts.', 'p'],
+    ['sketchbook', 'Sketchbook', 'Ideas. Bad ones included.', 'p'],
+    ['record', 'Twelve-inch', 'Research, technically.', 'p'],
+    ['loupe', 'Loupe', 'Closer than anyone asked.', 'b'],
+    ['swatches', 'Swatches', 'Four colours. Took weeks.', 'p'],
+    ['headphones', 'Headphones', 'Saturday, then Monday.', 'p'],
+    ['scalpel', 'Scalpel', 'Cut it. Then cut it again.', 'p'],
+    ['camera', 'Camera', 'Thirty-six chances.', 'c'],
+    ['turntable', 'Turntable', 'The other desk.', 'p'],
+    ['type', 'Metal type', 'Type, the heavy way.', 'p'],
+    ['marker', 'Marker', 'Thick line, quick decision.', 'p'],
+    ['mixer', 'Mixer', 'Balance, mostly.', 'r'],
+    ['instant', 'Instant camera', 'Proof, instantly.', 'p'],
+    ['brush', 'Brush', 'When the screen isn’t enough.', 'p'],
+    ['cassette', 'Cassette', 'Side A: ideas. Side B: better ones.', 'p'],
+    ['clapper', 'Clapperboard', 'Take two.', 'b'],
+    ['rule', 'Rule', 'Straight lines, mostly.', 'p'],
+    ['drummachine', 'Drum machine', 'Sixteen pads, no excuses.', 'p'],
+    ['tape', 'Masking tape', 'Holds the moodboard together.', 'p'],
+    ['mic', 'Microphone', 'One, two.', 'c'],
+    ['laptop', 'Laptop', 'Where it all ends up.', 'p'],
+    ['cdj', 'Decks', 'Reading the room.', 'p'],
+    ['redpen', 'Red pen', 'Notes.', 'p'],
+    ['espresso', 'Espresso', 'Double. It’s a big job.', 'p'],
   ];
+  const N = KIT.length;
+  const pad = (n) => String(n).padStart(2, '0');
 
-  const stack = el.querySelector('.crate__stack');
-  const cat = el.querySelector('[data-cat]'), ttl = el.querySelector('[data-ttl]');
-  const imgs = [];
-  const sleeves = CRATE.map(([f, , , bg], i) => {
-    const s = document.createElement('div');
-    s.className = 'sleeve'; s.style.background = bg;
-    if (f === '001') {
-      const rec = new Image(); rec.src = R + 'record.webp'; rec.alt = ''; rec.className = 'disc'; s.appendChild(rec); imgs.push(rec);
-      s.style.background = 'none';
-    }
-    const im = new Image(); im.src = R + f + '.webp'; im.alt = ''; im.decoding = 'async'; im.className = 'art';
-    s.appendChild(im); imgs.push(im);
-    s.style.zIndex = String(CRATE.length - i);
-    stack.appendChild(s);
-    return s;
+  const stage = el.querySelector('.kit__stage');
+  const num = el.querySelector('[data-num]'), name = el.querySelector('[data-name]'), line = el.querySelector('[data-line]');
+  const imgs = KIT.map(([f]) => {
+    const i = new Image(); i.src = R + f + '.webp'; i.alt = ''; i.decoding = 'async';
+    stage.appendChild(i); return i;
   });
-  const last = sleeves[sleeves.length - 1];
-  const disc = last.querySelector('.disc');
-
-  // where each sleeve sits: the front one at 0, the rest stepping back and up
-  const place = (front) => sleeves.forEach((s, i) => {
-    const k = i - front;
-    if (k < 0) return;
-    s.style.setProperty('--k', k);
-    s.classList.toggle('deep', k > 6);
-  });
-  const read = (i) => { cat.textContent = CRATE[i][1]; ttl.textContent = CRATE[i][2]; };
+  const show = (k) => {
+    imgs.forEach((im, j) => im.classList.toggle('on', j === k));
+    const [, n, l, g] = KIT[k];
+    num.textContent = pad(k + 1) + ' / ' + N; name.textContent = n; line.textContent = l;
+    el.dataset.g = g;
+  };
 
   let skip = false;
   const skipper = () => { skip = true; };
   addEventListener('pointerdown', skipper, { once: true });
   addEventListener('keydown', skipper, { once: true });
 
-  async function land() {
-    // the record leaves the crate and becomes the full stop after the TGM
-    const stop = el.querySelector('.loader__stop');
-    const a = disc.getBoundingClientRect(), b = stop.getBoundingClientRect();
-    const fly = disc.cloneNode();
-    fly.className = 'loader__disc';
-    Object.assign(fly.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' });
-    el.appendChild(fly);
-    disc.style.visibility = 'hidden';
-    setTimeout(() => step('mark'), 380);  // the TGM comes up once the record is on its way
-    const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
-    const sc = b.width / a.width;
-    await fly.animate([
-      { transform: 'translate(0,0) rotate(0deg) scale(1)' },
-      { transform: `translate(${dx}px,${dy}px) rotate(200deg) scale(${sc})` },
-    ], { duration: 820, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' }).finished;
-    step('stop');
-    fly.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
-  }
-
   async function run() {
     if (reduce) {
-      step('mark'); step('stop');
+      step('is-kitout'); step('is-mark'); step('is-stop');
       await Promise.race([loaded, wait(1200)]);
-      step('out'); await wait(120); finish(); return;
+      step('is-out'); await wait(120); finish(); return;
     }
-    place(0); read(0);
-    // give the front of the crate a moment to arrive
-    await Promise.race([Promise.all(imgs.slice(0, 8).map((i) => i.decode ? i.decode().catch(() => {}) : 0)), wait(700)]);
-    step('in');
-    await wait(380);
-    // the dig: quick, quicker, then it slows as it finds the one
-    const n = sleeves.length - 1;
-    for (let i = 0; i < n && !skip; i++) {
-      sleeves[i].classList.add('flip');
-      place(i + 1); setTimeout(read, 110, i + 1);
-      const left = n - i;
-      await wait(left <= 1 ? 340 : left <= 2 ? 230 : left <= 3 ? 160 : i < 2 ? 140 : 92);
+    // the first few need to be ready; the rest arrive while they play
+    await Promise.race([Promise.all(imgs.slice(0, 6).map((i) => i.decode ? i.decode().catch(() => {}) : 0)), wait(800)]);
+    step('is-in');
+    for (let k = 0; k < N && !skip; k++) {
+      show(k);
+      // a beat on the first, then quick, and it slows into the espresso
+      const left = N - 1 - k;
+      await wait(k === 0 ? 420 : left === 0 ? 620 : left === 1 ? 260 : left === 2 ? 180 : 115);
     }
-    if (skip) { sleeves.slice(0, n).forEach((s) => s.classList.add('flip')); place(n); read(n); }
-    await wait(skip ? 120 : 240);
-    step('pull');            // the record comes up out of its sleeve
-    await wait(skip ? 300 : 560);
-    step('drop');            // the crate goes
-    await wait(skip ? 100 : 160);
-    await land();            // the record lands as the full stop
-    await Promise.race([Promise.all([loaded, wait(skip ? 100 : 300)]), wait(2500)]);
+    step('is-kitout');          // the kit clears
+    el.dataset.g = 'p';
+    await wait(skip ? 80 : 260);
+    step('is-mark');            // the TGM: made of whatever the job needs
+    await wait(skip ? 200 : 560);
+    step('is-stop');            // full stop
+    await Promise.race([Promise.all([loaded, wait(skip ? 100 : 650)]), wait(2500)]);
     done();                  // the page sets up its entrance underneath
     await Promise.race([window.__motionReady, wait(1200)]);
-    step('out');             // and lifts in as the loader goes
+    step('is-out');             // and lifts in as the loader goes
     await wait(950);
     finish();
   }
