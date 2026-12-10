@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><style>
+.i{fill:none;stroke:#141414;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.t{stroke-width:2.2}
+.r{fill:none;stroke:#D3281F;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.rf{fill:#D3281F;stroke:none}
+.f{fill:#141414;stroke:none}
+.p{fill:#fbfaf7}</style><filter id="hand" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#hand)">
+<path class="i p" d="M120 150 L220 110 L300 150 L200 190 Z"/><path class="i p" d="M120 150 V300 L200 340 V190 Z"/><path class="i p" d="M200 190 V340 L300 300 V150 Z"/>
+<path class="i t" d="M140 244 L180 262 M140 256 L180 274"/>
+<polygon class="i" points="154.0,150.8 218.0,125.2 230.8,131.6 206.8,141.2 243.6,159.6 227.6,166.0 190.8,147.6 166.8,157.2" style="fill:#141414"/><polygon class="i p" points="154.0,143.8 218.0,118.2 230.8,124.6 206.8,134.2 243.6,152.6 227.6,159.0 190.8,140.6 166.8,150.2"/>
+</g></svg>

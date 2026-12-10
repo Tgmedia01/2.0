@@ -24,6 +24,14 @@
     <div class="kit__cap"><span class="kit__num" data-num></span><span class="kit__name" data-name></span><span class="kit__line" data-line></span></div>
   </div>
   <div class="loader__end">
+    <svg width="0" height="0" style="position:absolute"><filter id="press" x="-4%" y="-10%" width="108%" height="125%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.32 1.12" result="speck"/>
+      <feComposite in="SourceGraphic" in2="speck" operator="in" result="ink"/>
+      <feOffset in="SourceAlpha" dy="2.2" result="dn"/><feFlood flood-color="#fff" flood-opacity=".95"/><feComposite in2="dn" operator="in"/><feComposite in2="SourceAlpha" operator="out" result="lip"/>
+      <feFlood flood-color="#000" flood-opacity=".55"/><feComposite in2="SourceAlpha" operator="out"/><feOffset dy="2.4"/><feGaussianBlur stdDeviation="1.1"/><feComposite in2="SourceAlpha" operator="in" result="inner"/>
+      <feMerge><feMergeNode in="lip"/><feMergeNode in="ink"/><feMergeNode in="inner"/></feMerge>
+    </filter></svg>
     <div class="loader__mark"><svg viewBox="0 0 381.79 122.47"><use href="#tgm"/></svg><span class="loader__stop"></span></div>
     <p class="loader__pen hand">made of whatever the job needs.</p>
   </div>
@@ -34,11 +42,11 @@
   <a class="bar__logo" href="index.html" aria-label="TGMEDIA, home"><svg viewBox="0 0 381.79 122.47" aria-hidden="true"><use href="#tgm"/></svg></a>
   <p class="bar__what">Independent creative<br>and art direction</p>
   <p class="bar__time">Warwick<br><time data-clock>&nbsp;</time></p>
-  <nav class="bar__nav" aria-label="Main"><a href="work.html">Work</a><a href="lab.html">Lab</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <nav class="bar__nav" aria-label="Main"><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
   <button class="bar__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="bar__menu-open">Menu</span><span class="bar__menu-close">Close</span></button>
 </header>
 <div class="menu" id="menu" hidden>
-  <nav aria-label="Menu"><ol class="menu__list"><li><a href="work.html"><span>01</span>Work</a></li><li><a href="lab.html"><span>02</span>Lab</a></li><li><a href="about.html"><span>03</span>About</a></li><li><a href="contact.html"><span>04</span>Contact</a></li></ol></nav>
+  <nav aria-label="Menu"><ol class="menu__list"><li><a href="work.html"><span>01</span>Work</a></li><li><a href="about.html"><span>02</span>About</a></li><li><a href="contact.html"><span>03</span>Contact</a></li></ol></nav>
   <div class="menu__foot"><a href="mailto:hello@tgmedia.uk">hello@tgmedia.uk</a><p>Warwick, <time data-clock>&nbsp;</time>. <span data-status>In the studio.</span></p></div>
 </div>
 <main id="main">
@@ -121,7 +129,7 @@
 <footer class="foot" data-bg="paper">
   <a class="foot__big" href="contact.html">What are you up to?</a>
   <div class="foot__cols">
-    <div><h2>Pages</h2><nav aria-label="Footer"><a href="work.html">Work</a><a href="lab.html">Lab</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div>
+    <div><h2>Pages</h2><nav aria-label="Footer"><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div>
     <div><h2>Say hello</h2><a href="mailto:hello@tgmedia.uk">hello@tgmedia.uk</a><p>Warwick, working everywhere.</p></div>
     <div><h2>Colophon</h2><p>Set in Inter Tight. The 3D mark is drawn live in three.js. Built by hand. No templates were harmed.</p></div>
     <div><h2>TGMEDIA</h2><p>Independent creative and art direction since 2019.</p></div>

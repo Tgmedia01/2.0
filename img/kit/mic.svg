@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><style>
+.i{fill:none;stroke:#141414;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.t{stroke-width:2.2}
+.r{fill:none;stroke:#D3281F;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.rf{fill:#D3281F;stroke:none}
+.f{fill:#141414;stroke:none}
+.p{fill:#fbfaf7}</style><filter id="hand" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#hand)" transform="rotate(-30 200 200)">
+<circle class="i p" cx="200" cy="96" r="58"/>
+<clipPath id="mc"><circle cx="200" cy="96" r="56"/></clipPath>
+<g clip-path="url(#mc)" class="i t"><path d="M120 60 L280 140 M120 80 L280 160 M120 40 L280 120 M120 100 L280 180 M120 20 L280 100 M280 60 L120 140 M280 80 L120 160 M280 40 L120 120 M280 100 L120 180 M280 20 L120 100"/></g>
+<path class="i p" d="M150 146 H250 L236 170 H164 Z"/>
+<path class="i p" d="M168 170 H232 L218 330 Q216 340 200 340 Q184 340 182 330 Z"/><path class="i t" d="M190 300 H210"/></g>
+<path class="i" d="M286 330 C 300 360, 340 350, 360 380" filter="url(#hand)"/></svg>

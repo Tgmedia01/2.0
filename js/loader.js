@@ -1,8 +1,7 @@
 /* Pre-loader: the kit.
-   A flick through a creative director's kit, every piece cast in the site's own materials
-   (plaster, lacquer, chrome, rubber, cobalt): the pencil, the loupe, the swatches, the camera,
-   the decks, the drum machine, the espresso. Each gets its name and a line. Then the TGM:
-   made of whatever the job needs. Once per visit; click or press a key to skip.
+   A flick through a creative director's kit, half photographed, half drawn in ink: the pencil,
+   the camera, the loupe, the decks, the drum machine, the espresso. Each gets its name and a line.
+   Then the TGM is pressed into the paper, like letterpress: made of whatever the job needs. Once per visit; click or press a key to skip.
    Reduced motion: the mark and its full stop, briefly, then away. */
 (() => {
   const root = document.documentElement;
@@ -22,34 +21,34 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const loaded = new Promise((r) => { if (document.readyState === 'complete') r(); else addEventListener('load', r, { once: true }); });
   const step = (cls) => el.classList.add(cls);
-  const R = (root.dataset.root || '') + 'img/tools/';
+  const R = (root.dataset.root || '') + 'img/kit/';
 
-  // the kit: file, name, line, ground (p paper, b blush, c cobalt, r cherry)
+  // the kit, half photographed and half drawn: file, name, line, ground (p paper, b blush, c cobalt, r cherry)
   const KIT = [
-    ['pencil', 'Pencil', 'Where every job starts.', 'p'],
-    ['sketchbook', 'Sketchbook', 'Ideas. Bad ones included.', 'p'],
-    ['record', 'Twelve-inch', 'Research, technically.', 'p'],
-    ['loupe', 'Loupe', 'Closer than anyone asked.', 'b'],
-    ['swatches', 'Swatches', 'Four colours. Took weeks.', 'p'],
-    ['headphones', 'Headphones', 'Saturday, then Monday.', 'p'],
-    ['scalpel', 'Scalpel', 'Cut it. Then cut it again.', 'p'],
-    ['camera', 'Camera', 'Thirty-six chances.', 'c'],
-    ['turntable', 'Turntable', 'The other desk.', 'p'],
-    ['type', 'Metal type', 'Type, the heavy way.', 'p'],
-    ['marker', 'Marker', 'Thick line, quick decision.', 'p'],
-    ['mixer', 'Mixer', 'Balance, mostly.', 'r'],
-    ['instant', 'Instant camera', 'Proof, instantly.', 'p'],
-    ['brush', 'Brush', 'When the screen isn’t enough.', 'p'],
-    ['cassette', 'Cassette', 'Side A: ideas. Side B: better ones.', 'p'],
-    ['clapper', 'Clapperboard', 'Take two.', 'b'],
-    ['rule', 'Rule', 'Straight lines, mostly.', 'p'],
-    ['drummachine', 'Drum machine', 'Sixteen pads, no excuses.', 'p'],
-    ['tape', 'Masking tape', 'Holds the moodboard together.', 'p'],
-    ['mic', 'Microphone', 'One, two.', 'c'],
-    ['laptop', 'Laptop', 'Where it all ends up.', 'p'],
-    ['cdj', 'Decks', 'Reading the room.', 'p'],
-    ['redpen', 'Red pen', 'Notes.', 'p'],
-    ['espresso', 'Espresso', 'Double. It’s a big job.', 'p'],
+    ['pencil.svg', 'Pencil', 'Where every job starts.', 'p'],
+    ['camera.webp', 'Camera', 'Thirty-six chances.', 'p'],
+    ['sketchbook.svg', 'Sketchbook', 'Ideas. Bad ones included.', 'p'],
+    ['record.webp', 'Twelve-inch', 'Research, technically.', 'b'],
+    ['loupe.svg', 'Loupe', 'Closer than anyone asked.', 'p'],
+    ['headphones.webp', 'Headphones', 'Saturday, then Monday.', 'p'],
+    ['swatches.svg', 'Swatches', 'Four colours. Took weeks.', 'p'],
+    ['turntable.webp', 'Turntable', 'The other desk.', 'p'],
+    ['scalpel.svg', 'Scalpel', 'Cut it. Then cut it again.', 'c'],
+    ['instant.webp', 'Instant camera', 'Proof, instantly.', 'p'],
+    ['type.svg', 'Metal type', 'Type, the heavy way.', 'p'],
+    ['mixer.webp', 'Mixer', 'Balance, mostly.', 'p'],
+    ['marker.svg', 'Marker', 'Thick line, quick decision.', 'p'],
+    ['cassette.webp', 'Cassette', 'Side A: ideas. Side B: better ones.', 'r'],
+    ['brush.svg', 'Brush', 'When the screen isn\u2019t enough.', 'p'],
+    ['drummachine.webp', 'Drum machine', 'Sixteen pads, no excuses.', 'p'],
+    ['clapper.svg', 'Clapperboard', 'Take two.', 'p'],
+    ['mic.svg', 'Microphone', 'One, two.', 'b'],
+    ['cdj.webp', 'Decks', 'Reading the room.', 'p'],
+    ['rule.svg', 'Rule', 'Straight lines, mostly.', 'p'],
+    ['tape.svg', 'Masking tape', 'Holds the moodboard together.', 'p'],
+    ['laptop.svg', 'Laptop', 'Where it all ends up.', 'c'],
+    ['redpen.svg', 'Red pen', 'Notes.', 'p'],
+    ['espresso.webp', 'Espresso', 'Double. It\u2019s a big job.', 'p'],
   ];
   const N = KIT.length;
   const pad = (n) => String(n).padStart(2, '0');
@@ -57,7 +56,7 @@
   const stage = el.querySelector('.kit__stage');
   const num = el.querySelector('[data-num]'), name = el.querySelector('[data-name]'), line = el.querySelector('[data-line]');
   const imgs = KIT.map(([f]) => {
-    const i = new Image(); i.src = R + f + '.webp'; i.alt = ''; i.decoding = 'async';
+    const i = new Image(); i.src = R + f; i.alt = ''; i.decoding = 'async';
     stage.appendChild(i); return i;
   });
   const show = (k) => {
@@ -90,8 +89,8 @@
     step('is-kitout');          // the kit clears
     el.dataset.g = 'p';
     await wait(skip ? 80 : 260);
-    step('is-mark');            // the TGM: made of whatever the job needs
-    await wait(skip ? 200 : 560);
+    step('is-mark');            // the TGM is pressed into the paper
+    await wait(skip ? 300 : 620);
     step('is-stop');            // full stop
     await Promise.race([Promise.all([loaded, wait(skip ? 100 : 650)]), wait(2500)]);
     done();                  // the page sets up its entrance underneath

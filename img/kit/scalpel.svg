@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><style>
+.i{fill:none;stroke:#141414;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.t{stroke-width:2.2}
+.r{fill:none;stroke:#D3281F;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.rf{fill:#D3281F;stroke:none}
+.f{fill:#141414;stroke:none}
+.p{fill:#fbfaf7}</style><filter id="hand" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#hand)" transform="rotate(28 200 200)">
+<path class="i p" d="M40 188 H240 Q250 188 250 196 V204 Q250 212 240 212 H40 Q30 212 30 200 Q30 188 40 188 Z"/>
+<path class="i t" d="M60 194 V206 M76 194 V206 M92 194 V206 M108 194 V206"/>
+<path class="i p" d="M250 192 H272 V208 H250"/>
+<path class="i p" d="M272 196 H318 Q352 200 372 168 L330 206 L272 206 Z"/></g></svg>

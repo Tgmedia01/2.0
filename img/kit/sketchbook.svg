@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><style>
+.i{fill:none;stroke:#141414;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.t{stroke-width:2.2}
+.r{fill:none;stroke:#D3281F;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.rf{fill:#D3281F;stroke:none}
+.f{fill:#141414;stroke:none}
+.p{fill:#fbfaf7}</style><filter id="hand" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#hand)" transform="rotate(-6 200 200)">
+<path class="i p" d="M118 70 H296 Q304 70 304 78 V322 Q304 330 296 330 H118 Z"/>
+<path class="i" d="M118 70 V330"/>
+<g class="i t">
+<path d="M104 92 a10 8 0 1 0 20 0"/><path d="M104 118 a10 8 0 1 0 20 0"/><path d="M104 144 a10 8 0 1 0 20 0"/><path d="M104 170 a10 8 0 1 0 20 0"/><path d="M104 196 a10 8 0 1 0 20 0"/><path d="M104 222 a10 8 0 1 0 20 0"/><path d="M104 248 a10 8 0 1 0 20 0"/><path d="M104 274 a10 8 0 1 0 20 0"/><path d="M104 300 a10 8 0 1 0 20 0"/>
+<path d="M150 120 C170 100, 200 140, 222 112 S 262 102, 270 130"/><path d="M152 168 H262"/><path d="M152 186 H236"/>
+<path d="M150 228 h30 M165 228 v44 M196 228 q-16 0 -16 22 q0 22 16 22 h10 v-18 h-12"/><path d="M226 272 v-44 l16 26 l16 -26 v44"/>
+</g><circle class="rf" cx="272" cy="266" r="7"/></g></svg>
