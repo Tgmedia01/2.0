@@ -1,42 +1,39 @@
-/* The opening reel: one mark, made of whatever the job needs.
-   The TGM holds its shape and its place; every cut it is made of something else.
-   All of it is already on the site: the construction, plaster, lacquer, chrome, the site's words,
-   rubber, the work, the red pen, the four colours, ink, pressed paper. Then the mark and its full stop.
-   It only runs while you can see it. Reduced motion: the last frame, still. */
+/* The opening: what gets made, one word at a time.
+   Each word rises out of its line; the line widens or narrows to fit, so the red full stop always
+   finds the end of the word. It lands on "Whatever", and the pen writes the rest.
+   It only runs while you can see it. Reduced motion: "Whatever." and the note, still. */
 (() => {
-  const reel = document.querySelector('.reel');
-  if (!reel) return;
-  const scenes = [...reel.querySelectorAll('.sc')];
-  const N = scenes.length;
-  
-  const bar = document.querySelector('.bar');
+  const line = document.querySelector('.hero__line');
+  if (!line) return;
+  const hero = line.closest('.hero');
+  const words = [...line.querySelectorAll('.w')];
+  const N = words.length;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const pad = (n) => String(n).padStart(2, '0');
-
   let k = 0, timer = null, visible = true, started = false;
-  // the geometry and the ending linger; words and the work get a beat longer; the rest cut
-  const hold = (i) => {
-    const c = scenes[i].className;
-    if (c.includes('sc--build')) return 1800;
-    if (c.includes('sc--end')) return 2600;
-    if (/sc--(words|work|paper|pen)/.test(c)) return 1100;
-    return 900;
+
+  const fit = () => { line.style.setProperty('--ww', words[k].offsetWidth + 'px'); };
+  const go = (i) => {
+    const prev = words[k];
+    prev.classList.remove('on'); prev.classList.add('out');
+    k = i; const next = words[k];
+    // the incoming word starts below the line, without animating there
+    next.classList.add('reset'); next.classList.remove('out'); next.classList.remove('on');
+    void next.offsetWidth; next.classList.remove('reset'); next.classList.add('on');
+    fit();
+    // once the old word has gone up and out, put it back below the line, quietly
+    setTimeout(() => { if (prev !== words[k]) { prev.classList.add('reset'); prev.classList.remove('out'); void prev.offsetWidth; prev.classList.remove('reset'); } }, 700);
   };
-  const atTop = () => { const r = reel.getBoundingClientRect(); return r.bottom > 40 && r.top < 30; };
-  const paintBar = () => { if (bar && atTop()) bar.style.color = scenes[k].dataset.fg; };
-  const show = (i) => {
-    scenes[k].classList.remove('on'); k = i; scenes[k].classList.add('on');
-    reel.style.setProperty('--fg', scenes[k].dataset.fg);
-    paintBar();
-  };
-  const tick = () => { show((k + 1) % N); timer = setTimeout(tick, hold(k)); };
+  // each word holds for a beat; the last one stays longer
+  const hold = (i) => (i === N - 1 ? 3200 : i === 0 ? 1600 : 1150);
+  const tick = () => { go((k + 1) % N); timer = setTimeout(tick, hold(k)); };
   const play = () => { if (reduce || timer || !visible || document.hidden) return; timer = setTimeout(tick, hold(k)); };
   const stop = () => { clearTimeout(timer); timer = null; };
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible && started ? play() : stop(); }).observe(reel);
+
+  if (reduce) { words[0].classList.remove('on'); k = N - 1; words[k].classList.add('on'); }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+  addEventListener('resize', fit);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible && started ? play() : stop(); }).observe(hero);
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : play()));
-  // the header keeps reading against whatever is behind it (this runs after the page's own tint)
-  addEventListener('scroll', paintBar, { passive: true });
-  show(reduce ? N - 1 : 0);
   // start once the pre-loader has gone
-  (window.__loaderDone || Promise.resolve()).then(() => setTimeout(() => { started = true; play(); }, 600));
+  (window.__loaderDone || Promise.resolve()).then(() => setTimeout(() => { started = true; play(); }, 900));
 })();

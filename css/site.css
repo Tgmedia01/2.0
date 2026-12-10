@@ -632,55 +632,27 @@ body{background:var(--paper);color:var(--ink)}
 .loader.is-kitout .kit__run{opacity:0}
 @media (max-width:700px){.h1s>.ink{position:absolute!important;inset:0!important;order:9}}
 
-/* ---- the opening reel: one mark, made of whatever the job needs.
-   Everything in it is already on the site: the construction drawing, the 3D materials and their captions,
-   the site's own words, the work, the red pen, the four colours, the pressed paper, the full stop. */
-.reel{--mw:clamp(260px,36vw,600px);--mh:calc(var(--mw) * .3208);height:100svh;background:#F2EFE7;color:var(--fg,#141414)}
-.reel .reel__scenes{position:absolute;inset:0;z-index:1}
-.reel .sc{position:absolute;inset:0;visibility:hidden;overflow:hidden}
-.reel .sc.on{visibility:visible}
-.sc[data-g="p"]{background:#F2EFE7}.sc[data-g="b"]{background:#F4D2DC}.sc[data-g="c"]{background:#2A44D6}.sc[data-g="r"]{background:#D3281F}
-.reel .mk{position:absolute;left:50%;top:50%;width:var(--mw);height:var(--mh);transform:translate(-50%,-50%)}
-.reel .fill{position:absolute;inset:0;-webkit-mask:url(../img/tgm.svg) center/100% 100% no-repeat;mask:url(../img/tgm.svg) center/100% 100% no-repeat;overflow:hidden}
-.reel .mk__svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.reel .o{fill:none;stroke:#141414;stroke-width:1.1;vector-effect:non-scaling-stroke}
-.reel__cap{left:var(--m);right:var(--m);bottom:max(4.5vh,24px);margin:0;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:var(--fg,#141414);pointer-events:none}
-.reel__made{font:650 clamp(24px,2.6vw,40px)/1.02 H,Arial,sans-serif;letter-spacing:-.04em}
-.reel__made b{font-weight:650}
-.reel__made small{display:block;margin-top:8px;font:500 13px/1.3 H,Arial,sans-serif;letter-spacing:0;opacity:.75}
-.reel__n{font:500 12px/1 H,Arial,sans-serif;font-variant-numeric:tabular-nums;opacity:.7;white-space:nowrap}
-/* geometry: the site's technical drawing */
-.sc--build .g{fill:none;stroke:#141414;stroke-width:.7;vector-effect:non-scaling-stroke;opacity:.42}
-.sc--build .g.r{stroke:#D3281F;opacity:1}.sc--build .g.d{stroke-dasharray:4 3;opacity:.7}
-.sc--build text{font:600 5.4px H,Arial,sans-serif;letter-spacing:.09em;fill:#141414}
-.sc--build.on .g{animation:reel-fade .9s cubic-bezier(.6,0,.2,1) both}
-@keyframes reel-fade{from{opacity:0}}
-/* the 3D materials, as they appear down the page */
-.reel .r3{position:absolute;left:50%;top:50%;width:112%;transform:translate(-50%,-50%)}
-.sc.on .r3{animation:reel-r3 .9s cubic-bezier(.2,.9,.3,1) both}
-@keyframes reel-r3{from{transform:translate(-50%,-50%) rotateY(18deg) scale(.96)}}
-/* the site's own words */
-.fill--words{background:#F2EFE7}
-.fill--words p{margin:-1%;font:650 max(7.5px,calc(var(--mh) * .058))/1.02 H,Arial,sans-serif;letter-spacing:-.02em;color:#141414;text-align:justify}
-.sc--words.on .fill--words p{animation:reel-drift 1.2s linear both}
-@keyframes reel-drift{from{transform:translateY(-6%)}}
-/* the work, inside the mark */
-.fill--work{background:#ddd url(../img/work/bar-studios-desktop.webp) 50% 30%/cover}
-.sc--work.on .fill--work{animation:reel-pan 1.2s cubic-bezier(.4,0,.2,1) both}
-@keyframes reel-pan{from{background-position:50% 70%}}
-/* red pen */
-.sc--pen.on .pen{animation:reel-pen .9s cubic-bezier(.6,0,.3,1) both}
-@keyframes reel-pen{from{clip-path:inset(-6% 100% -6% -3%)}to{clip-path:inset(-6% -3% -6% -3%)}}
-/* four colours */
-.fill--four{background:linear-gradient(90deg,#141414 0 25%,#F4D2DC 25% 50%,#2A44D6 50% 75%,#D3281F 75%)}
-.sc--four.on .fill--four{animation:reel-four .6s steps(4) both}
-@keyframes reel-four{from{background-position:-100% 0}}
-/* the end: the mark and its full stop */
-.sc--end .dot{fill:#D3281F;transform-box:fill-box;transform-origin:center}
-.sc--end.on .dot{animation:reel-dot .45s .25s cubic-bezier(.3,1.6,.5,1) both}
-@keyframes reel-dot{from{transform:scale(0)}}
+/* ---- the opening: what gets made, one word at a time, and the full stop always finds the end.
+   The plaster TGM pours out of the flat logo top right, then travels down the page as it always has. */
+.hero{background:#F2EFE7;color:#141414}
+.hero .slot{right:var(--m);top:17vh;width:34vw;height:calc(34vw * .3208)}
+.hero__top{left:var(--m);top:15vh;max-width:30ch}
+.hero__intro{margin:0;font:500 clamp(15px,1.2vw,19px)/1.35 H,Arial,sans-serif;letter-spacing:-.01em}
+.hero__status{margin:10px 0 0;font:500 13px/1.3 H,Arial,sans-serif;opacity:.7}
+.hero__word{left:calc(var(--m) - .055em);bottom:11vh;display:flex;align-items:flex-end;font:780 min(15.4vw,31vh)/1 H,Arial,sans-serif;letter-spacing:-.05em}
+.hero__line{position:relative;display:block;height:1.02em;width:var(--ww,5em);overflow:hidden;transition:width .6s cubic-bezier(.7,0,.2,1)}
+.hero__line .w{position:absolute;left:0;bottom:.02em;white-space:nowrap;line-height:1;transform:translateY(110%);transition:transform .62s cubic-bezier(.7,0,.2,1)}
+.hero__line .w.on{transform:none}
+.hero__line .w.out{transform:translateY(-110%)}
+.hero__line .w.reset{transition:none}
+.hero__stop{flex:none;margin:0 0 .16em .04em}
+.hero__note{left:calc(var(--m) + 34vw);bottom:4.6vh;font-size:clamp(22px,2.3vw,36px);transform:rotate(-4deg)}
 @media (max-width:700px){
-  .reel{--mw:72vw}
-  .sc--build text{font-size:9px}
-  .reel__made small{font-size:12px}
+  .hero{display:block}
+  .hero .slot{left:var(--m);right:var(--m);top:31vh;width:calc(100vw - 2 * var(--m));height:calc((100vw - 2 * var(--m)) * .3208)}
+  .hero__top{top:13vh;max-width:26ch}
+  .hero__intro{font-size:16px}
+  .hero__status{font-size:12.5px}
+  .hero__word{bottom:15vh;font-size:min(16vw,26vh)}
+  .hero__note{left:auto;right:var(--m);bottom:8vh;font-size:7vw}
 }
