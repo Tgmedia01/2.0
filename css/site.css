@@ -542,3 +542,27 @@ body{background:var(--paper);color:var(--ink)}
 @media (max-width:700px) and (max-height:780px){
   .contact .photo{top:38vh;height:20vh;width:36vw}
 }
+
+/* ---- pre-loader: a flick through the work, landing on the mark */
+.loader{position:fixed;inset:0;z-index:100;background:#F2EFE7;color:#141414;display:grid;place-items:center;
+  clip-path:inset(0 0 0 0);transition:clip-path .95s cubic-bezier(.7,0,.2,1)}
+.loader.out{clip-path:inset(0 0 100% 0)}
+.is-loading body{overflow:hidden}
+.loader__stage,.loader__end{grid-area:1 / 1}
+.loader__stage{position:relative;width:min(300px,62vw);height:min(220px,46vw)}
+.loader__frame{position:absolute;inset:0;margin:auto;display:none;align-items:center;justify-content:center;text-align:center}
+.loader__frame.on{display:flex}
+.loader__frame img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;box-shadow:0 18px 30px -18px rgba(20,20,20,.45)}
+.loader__frame.tall img{max-height:118%}
+.loader__frame:not(:has(img)){width:84%;height:72%;padding:14px;font:600 clamp(18px,4.4vw,26px)/1.05 H,Arial,sans-serif;letter-spacing:-.03em}
+.loader__frame.big{font-size:clamp(40px,10vw,64px)!important;letter-spacing:-.05em!important}
+.loader__frame.c-cobalt{background:#2A44D6;color:#F2EFE7}
+.loader__frame.c-blush{background:#F4D2DC;color:#141414}
+.loader__frame.c-cherry{background:#D3281F;color:#F2EFE7}
+.loader__frame.c-ink{background:#141414;color:#F2EFE7}
+.loader__end{display:none;flex-direction:column;align-items:center;gap:10px}
+.loader__end.on{display:flex}
+.loader__end svg{width:min(230px,52vw);height:auto;fill:#141414}
+.loader__end p{margin:0;width:min(230px,52vw);display:flex;justify-content:space-between;font:500 11px/1 H,Arial,sans-serif;letter-spacing:0;color:#141414;opacity:.7}
+.loader.out .loader__end{transform:translateY(-6vh);transition:transform .95s cubic-bezier(.7,0,.2,1)}
+@media (min-width:901px){.loader__stage{width:360px;height:250px}.loader__end svg,.loader__end p{width:260px}}

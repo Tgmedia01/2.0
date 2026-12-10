@@ -62,7 +62,7 @@
   const screens = [...document.querySelectorAll('.screen')];
   const seen = new Set();
   const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.intersectionRatio > .5 && !seen.has(e.target)) { seen.add(e.target); e.target.classList.add('in'); document.fonts.ready.then(() => edit(e.target)); }
+    if (e.intersectionRatio > .5 && !seen.has(e.target)) { seen.add(e.target); e.target.classList.add('in'); Promise.all([document.fonts.ready, window.__loaderDone || Promise.resolve()]).then(() => edit(e.target)); }
   }), { threshold: [0, .5, .9] });
   screens.forEach((s) => io.observe(s));
   let rw = innerWidth;

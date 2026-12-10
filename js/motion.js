@@ -124,7 +124,7 @@
       onLeaveBack: () => bar.classList.remove('bar--away'),
     });
 
-    document.fonts.ready.then(() => {
+    Promise.all([document.fonts.ready, window.__loaderDone || Promise.resolve()]).then(() => {
       // headlines: each line rises out of its own mask
       document.querySelectorAll('.mline, .lead, .next b').forEach((el) => {
         const split = SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'ln' });
