@@ -640,7 +640,7 @@ body{background:var(--paper);color:var(--ink)}
 .reel .sc{position:absolute;inset:0;visibility:hidden;overflow:hidden}
 .reel .sc.on{visibility:visible}
 .sc[data-g="p"]{background:#F2EFE7}.sc[data-g="b"]{background:#F4D2DC}.sc[data-g="c"]{background:#2A44D6}.sc[data-g="r"]{background:#D3281F}
-.reel .mk{position:absolute;left:50%;top:47%;width:var(--mw);height:var(--mh);transform:translate(-50%,-50%)}
+.reel .mk{position:absolute;left:50%;top:50%;width:var(--mw);height:var(--mh);transform:translate(-50%,-50%)}
 .reel .fill{position:absolute;inset:0;-webkit-mask:url(../img/tgm.svg) center/100% 100% no-repeat;mask:url(../img/tgm.svg) center/100% 100% no-repeat;overflow:hidden}
 .reel .mk__svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .reel .o{fill:none;stroke:#141414;stroke-width:1.1;vector-effect:non-scaling-stroke}
@@ -669,12 +669,10 @@ body{background:var(--paper);color:var(--ink)}
 .sc--work.on .fill--work{animation:reel-pan 1.2s cubic-bezier(.4,0,.2,1) both}
 @keyframes reel-pan{from{background-position:50% 70%}}
 /* red pen */
-.sc--pen .pen path{fill:none;stroke:#E4231B;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0}
-.sc--pen.on .pen path{animation:reel-pen .9s cubic-bezier(.6,0,.3,1) both}
-.sc--pen.on .pen path:nth-child(2){animation-delay:.08s}.sc--pen.on .pen path:nth-child(3){animation-delay:.16s}.sc--pen.on .pen path:nth-child(4){animation-delay:.24s}
-@keyframes reel-pen{from{stroke-dashoffset:1}}
+.sc--pen.on .pen{animation:reel-pen .9s cubic-bezier(.6,0,.3,1) both}
+@keyframes reel-pen{from{clip-path:inset(-6% 100% -6% -3%)}to{clip-path:inset(-6% -3% -6% -3%)}}
 /* four colours */
-.fill--four{background:linear-gradient(90deg,#F2EFE7 0 25%,#F4D2DC 25% 50%,#2A44D6 50% 75%,#D3281F 75%)}
+.fill--four{background:linear-gradient(90deg,#141414 0 25%,#F4D2DC 25% 50%,#2A44D6 50% 75%,#D3281F 75%)}
 .sc--four.on .fill--four{animation:reel-four .6s steps(4) both}
 @keyframes reel-four{from{background-position:-100% 0}}
 /* the end: the mark and its full stop */
@@ -683,7 +681,6 @@ body{background:var(--paper);color:var(--ink)}
 @keyframes reel-dot{from{transform:scale(0)}}
 @media (max-width:700px){
   .reel{--mw:72vw}
-  .reel .mk{top:44%}
   .sc--build text{font-size:9px}
   .reel__made small{font-size:12px}
 }

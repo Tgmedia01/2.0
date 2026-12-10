@@ -1,5 +1,5 @@
 /* The opening reel: one mark, made of whatever the job needs.
-   The TGM holds its shape and its place; every cut it is made of something else, and says so.
+   The TGM holds its shape and its place; every cut it is made of something else.
    All of it is already on the site: the construction, plaster, lacquer, chrome, the site's words,
    rubber, the work, the red pen, the four colours, ink, pressed paper. Then the mark and its full stop.
    It only runs while you can see it. Reduced motion: the last frame, still. */
@@ -8,7 +8,7 @@
   if (!reel) return;
   const scenes = [...reel.querySelectorAll('.sc')];
   const N = scenes.length;
-  const capEl = reel.querySelector('.reel__made b'), subEl = reel.querySelector('.reel__made small'), nEl = reel.querySelector('.reel__n');
+  
   const bar = document.querySelector('.bar');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pad = (n) => String(n).padStart(2, '0');
@@ -27,8 +27,6 @@
   const show = (i) => {
     scenes[k].classList.remove('on'); k = i; scenes[k].classList.add('on');
     reel.style.setProperty('--fg', scenes[k].dataset.fg);
-    capEl.textContent = scenes[k].dataset.cap; subEl.textContent = scenes[k].dataset.sub;
-    nEl.textContent = pad(k + 1) + ' / ' + pad(N);
     paintBar();
   };
   const tick = () => { show((k + 1) % N); timer = setTimeout(tick, hold(k)); };
