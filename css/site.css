@@ -632,78 +632,58 @@ body{background:var(--paper);color:var(--ink)}
 .loader.is-kitout .kit__run{opacity:0}
 @media (max-width:700px){.h1s>.ink{position:absolute!important;inset:0!important;order:9}}
 
-/* ---- the opening reel: the TGM holds still, the world cuts around it */
-.reel{--mw:clamp(240px,30vw,500px);--mh:calc(var(--mw) * .3208);height:100svh;background:#F2EFE7;color:var(--fg,#141414)}
+/* ---- the opening reel: one mark, made of whatever the job needs.
+   Everything in it is already on the site: the construction drawing, the 3D materials and their captions,
+   the site's own words, the work, the red pen, the four colours, the pressed paper, the full stop. */
+.reel{--mw:clamp(260px,36vw,600px);--mh:calc(var(--mw) * .3208);height:100svh;background:#F2EFE7;color:var(--fg,#141414)}
 .reel .reel__scenes{position:absolute;inset:0;z-index:1}
 .reel .sc{position:absolute;inset:0;visibility:hidden;overflow:hidden}
 .reel .sc.on{visibility:visible}
-.reel__mark,.reel .reel__box{position:absolute;left:50%;top:50%;width:var(--mw);height:var(--mh);transform:translate(-50%,-50%)}
-.reel__mark{z-index:3;pointer-events:none}
-.reel__mark svg{display:block;width:100%;height:100%;fill:#D3281F}
-.reel__foot{left:var(--m);right:var(--m);bottom:max(4vh,22px);margin:0;display:flex;justify-content:space-between;gap:20px;font:500 12px/1.3 H,Arial,sans-serif;color:var(--fg,#141414)}
-.sc--build,.sc--word,.sc--blush{background:#F2EFE7}
-.sc--blush{background:#F4D2DC}
-.sc--scale,.sc--lens,.sc--grid,.sc--outline,.sc--spec,.sc--name{background:#131313 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.sc--lens{background-color:#1a1a1a}
-/* construction */
-.sc--build .reel__box{overflow:visible}
-.sc--build .g{fill:none;stroke:#141414;stroke-width:.7;vector-effect:non-scaling-stroke;opacity:.5}
-.sc--build .g.r{stroke:#D3281F;opacity:1}
-.sc--build .g.d{stroke-dasharray:4 3;opacity:.7}
-.sc--build text{font:600 5.2px H,Arial,sans-serif;letter-spacing:.09em;fill:#141414}
-.sc--build.on .g{animation:reel-draw .9s cubic-bezier(.6,0,.2,1) both}
-@keyframes reel-draw{from{opacity:0}}
-/* photographs */
-.sc--photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.72)}
-.sc--tom img{object-position:50% 18%;filter:grayscale(1) contrast(1.05) brightness(.86)}
-.sc--photo.on img{animation:reel-push 1s ease-out both}
-@keyframes reel-push{from{transform:scale(1.06)}}
-/* the wordmark either side of the mark */
-.sc .w{position:absolute;top:50%;transform:translateY(-52%);font:800 calc(var(--mh) * 1.22)/1 H,Arial,sans-serif;letter-spacing:-.055em;white-space:nowrap}
-.sc .w.l{right:calc(50% + var(--mw) / 2 + var(--mw) * .07)}
-.sc .w.r{left:calc(50% + var(--mw) / 2 + var(--mw) * .07)}
-.sc--word .w{color:#141414}
-.sc--word.on .w.l{animation:reel-in-l .5s cubic-bezier(.2,.9,.3,1) both}.sc--word.on .w.r{animation:reel-in-r .5s cubic-bezier(.2,.9,.3,1) both}
-@keyframes reel-in-l{from{transform:translate(18px,-52%)}}@keyframes reel-in-r{from{transform:translate(-18px,-52%)}}
-.sc--outline .w{color:transparent;-webkit-text-stroke:1.2px #F2EFE7}
-.sc--outline small{position:absolute;left:calc(50% + var(--mw) / 2 + var(--mw) * .07);top:calc(50% + var(--mh) * .75);font:600 9px/1.5 H,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F2EFE7;opacity:.7}
-/* scale */
-.sc--scale .reel__box i{position:absolute;left:-100vw;width:300vw;height:1px;top:var(--y);background:#F2EFE7;opacity:.16}
-.sc--scale .reel__box b{position:absolute;left:var(--x);top:var(--y);width:calc(100% * var(--s));height:calc(100% * var(--s))}
-.sc--scale .reel__box b svg{display:block;width:100%;height:100%;fill:#D3281F}
-.sc--scale.on b{animation:reel-pop .45s cubic-bezier(.2,.9,.3,1) both}
-.sc--scale.on b:nth-of-type(2){animation-delay:.06s}.sc--scale.on b:nth-of-type(3){animation-delay:.12s}
-@keyframes reel-pop{from{opacity:0;transform:translateY(8px)}}
-/* lens */
-.sc--lens::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.05) 46%,rgba(255,255,255,0) 60%)}
-.sc--lens .lens{position:absolute;left:50%;top:50%;width:calc(var(--mw) * 1.22);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);
-  border:1px solid rgba(255,255,255,.3);background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.16),rgba(255,255,255,.03) 42%,rgba(255,255,255,0) 62%),#202020;
-  box-shadow:inset 0 0 0 6px rgba(255,255,255,.03),inset 0 -30px 60px rgba(0,0,0,.45),0 40px 80px rgba(0,0,0,.55)}
-.sc--lens.on .lens{animation:reel-lens 1s ease-out both}
-@keyframes reel-lens{from{transform:translate(-46%,-52%)}}
-/* grid */
-.sc--grid .cells{position:absolute;inset:-6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(max(68px,11vh),1fr));gap:8px}
-.sc--grid .cells i{aspect-ratio:1;border-radius:12px;background:#1f1f1f}
-.sc--grid .cells i:nth-child(23){background:#D3281F}
-.sc--grid.on .cells i:nth-child(23){animation:reel-cell .4s .15s cubic-bezier(.2,.9,.3,1) both}
-@keyframes reel-cell{from{background:#1f1f1f}}
-/* spec */
-.sc--spec p{position:absolute;left:calc(50% - var(--mw) / 2);margin:0;font:600 8.5px/1.6 H,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F2EFE7;opacity:.75}
-.sc--spec .t{bottom:calc(50% + var(--mh) / 2 + 7vh)}
-.sc--spec .m{top:calc(50% + var(--mh) / 2 + 4vh)}
-.sc--spec .b{top:calc(50% + var(--mh) / 2 + 4vh + 7em);opacity:.45}
-/* name */
-.sc--name p{position:absolute;left:0;right:0;top:calc(50% + var(--mh) / 2 + 3.4vh);margin:0;text-align:center;font:700 calc(var(--mw) * .19)/1 H,Arial,sans-serif;letter-spacing:-.04em;color:#F2EFE7}
-.sc--name small{position:absolute;left:0;right:0;top:calc(50% + var(--mh) / 2 + 3.4vh + var(--mw) * .25);text-align:center;font:500 14px/1.3 H,Arial,sans-serif;color:#F2EFE7;opacity:.75}
+.sc[data-g="p"]{background:#F2EFE7}.sc[data-g="b"]{background:#F4D2DC}.sc[data-g="c"]{background:#2A44D6}.sc[data-g="r"]{background:#D3281F}
+.reel .mk{position:absolute;left:50%;top:47%;width:var(--mw);height:var(--mh);transform:translate(-50%,-50%)}
+.reel .fill{position:absolute;inset:0;-webkit-mask:url(../img/tgm.svg) center/100% 100% no-repeat;mask:url(../img/tgm.svg) center/100% 100% no-repeat;overflow:hidden}
+.reel .mk__svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.reel .o{fill:none;stroke:#141414;stroke-width:1.1;vector-effect:non-scaling-stroke}
+.reel__cap{left:var(--m);right:var(--m);bottom:max(4.5vh,24px);margin:0;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:var(--fg,#141414);pointer-events:none}
+.reel__made{font:650 clamp(24px,2.6vw,40px)/1.02 H,Arial,sans-serif;letter-spacing:-.04em}
+.reel__made b{font-weight:650}
+.reel__made small{display:block;margin-top:8px;font:500 13px/1.3 H,Arial,sans-serif;letter-spacing:0;opacity:.75}
+.reel__n{font:500 12px/1 H,Arial,sans-serif;font-variant-numeric:tabular-nums;opacity:.7;white-space:nowrap}
+/* geometry: the site's technical drawing */
+.sc--build .g{fill:none;stroke:#141414;stroke-width:.7;vector-effect:non-scaling-stroke;opacity:.42}
+.sc--build .g.r{stroke:#D3281F;opacity:1}.sc--build .g.d{stroke-dasharray:4 3;opacity:.7}
+.sc--build text{font:600 5.4px H,Arial,sans-serif;letter-spacing:.09em;fill:#141414}
+.sc--build.on .g{animation:reel-fade .9s cubic-bezier(.6,0,.2,1) both}
+@keyframes reel-fade{from{opacity:0}}
+/* the 3D materials, as they appear down the page */
+.reel .r3{position:absolute;left:50%;top:50%;width:112%;transform:translate(-50%,-50%)}
+.sc.on .r3{animation:reel-r3 .9s cubic-bezier(.2,.9,.3,1) both}
+@keyframes reel-r3{from{transform:translate(-50%,-50%) rotateY(18deg) scale(.96)}}
+/* the site's own words */
+.fill--words{background:#F2EFE7}
+.fill--words p{margin:-1%;font:650 max(7.5px,calc(var(--mh) * .058))/1.02 H,Arial,sans-serif;letter-spacing:-.02em;color:#141414;text-align:justify}
+.sc--words.on .fill--words p{animation:reel-drift 1.2s linear both}
+@keyframes reel-drift{from{transform:translateY(-6%)}}
+/* the work, inside the mark */
+.fill--work{background:#ddd url(../img/work/bar-studios-desktop.webp) 50% 30%/cover}
+.sc--work.on .fill--work{animation:reel-pan 1.2s cubic-bezier(.4,0,.2,1) both}
+@keyframes reel-pan{from{background-position:50% 70%}}
+/* red pen */
+.sc--pen .pen path{fill:none;stroke:#E4231B;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0}
+.sc--pen.on .pen path{animation:reel-pen .9s cubic-bezier(.6,0,.3,1) both}
+.sc--pen.on .pen path:nth-child(2){animation-delay:.08s}.sc--pen.on .pen path:nth-child(3){animation-delay:.16s}.sc--pen.on .pen path:nth-child(4){animation-delay:.24s}
+@keyframes reel-pen{from{stroke-dashoffset:1}}
+/* four colours */
+.fill--four{background:linear-gradient(90deg,#F2EFE7 0 25%,#F4D2DC 25% 50%,#2A44D6 50% 75%,#D3281F 75%)}
+.sc--four.on .fill--four{animation:reel-four .6s steps(4) both}
+@keyframes reel-four{from{background-position:-100% 0}}
+/* the end: the mark and its full stop */
+.sc--end .dot{fill:#D3281F;transform-box:fill-box;transform-origin:center}
+.sc--end.on .dot{animation:reel-dot .45s .25s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes reel-dot{from{transform:scale(0)}}
 @media (max-width:700px){
-  .reel{--mw:64vw}
-  .sc--build text{font-size:8.5px}
-  .reel__foot{flex-direction:column;gap:2px;font-size:11.5px}
-  .sc--spec p{font-size:8px}
-}
-.sc--tom img{object-position:50% 50%}
-@media (max-width:700px){
-  .reel{--mw:56vw}
-  .sc .w{font-size:calc(var(--mh) * .82)}
-  .sc--tom img{position:absolute;left:0;top:-16%;height:118%;object-position:50% 0}
+  .reel{--mw:72vw}
+  .reel .mk{top:44%}
+  .sc--build text{font-size:9px}
+  .reel__made small{font-size:12px}
 }
