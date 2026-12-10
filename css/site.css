@@ -543,26 +543,34 @@ body{background:var(--paper);color:var(--ink)}
   .contact .photo{top:38vh;height:20vh;width:36vw}
 }
 
-/* ---- pre-loader: a flick through the work, landing on the mark */
-.loader{position:fixed;inset:0;z-index:100;background:#F2EFE7;color:#141414;display:grid;place-items:center;
+/* ---- pre-loader: the colour proof.
+   Four bars in the site's colours run up like a printer's colour bar, fall away, and leave the TGM.
+   Then the full stop lands. */
+.loader{position:fixed;inset:0;z-index:100;background:#F2EFE7;color:#141414;display:grid;place-items:center;overflow:hidden;
   clip-path:inset(0 0 0 0);transition:clip-path .95s cubic-bezier(.7,0,.2,1)}
 .loader.out{clip-path:inset(0 0 100% 0)}
 .is-loading body{overflow:hidden}
-.loader__stage,.loader__end{grid-area:1 / 1}
-.loader__stage{position:relative;width:min(300px,62vw);height:min(220px,46vw)}
-.loader__frame{position:absolute;inset:0;margin:auto;display:none;align-items:center;justify-content:center;text-align:center}
-.loader__frame.on{display:flex}
-.loader__frame img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;box-shadow:0 18px 30px -18px rgba(20,20,20,.45)}
-.loader__frame.tall img{max-height:118%}
-.loader__frame:not(:has(img)){width:84%;height:72%;padding:14px;font:600 clamp(18px,4.4vw,26px)/1.05 H,Arial,sans-serif;letter-spacing:-.03em}
-.loader__frame.big{font-size:clamp(40px,10vw,64px)!important;letter-spacing:-.05em!important}
-.loader__frame.c-cobalt{background:#2A44D6;color:#F2EFE7}
-.loader__frame.c-blush{background:#F4D2DC;color:#141414}
-.loader__frame.c-cherry{background:#D3281F;color:#F2EFE7}
-.loader__frame.c-ink{background:#141414;color:#F2EFE7}
-.loader__end{display:none;flex-direction:column;align-items:center;gap:10px}
-.loader__end.on{display:flex}
-.loader__end svg{width:min(230px,52vw);height:auto;fill:#141414}
-.loader__end p{margin:0;width:min(230px,52vw);display:flex;justify-content:space-between;font:500 11px/1 H,Arial,sans-serif;letter-spacing:0;color:#141414;opacity:.7}
+.loader__bars{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.loader__bars i{position:relative;display:block;transform:scaleY(0);transform-origin:50% 100%;transition:transform .8s cubic-bezier(.7,0,.2,1)}
+.loader__bars i:nth-child(1){background:#F2EFE7;box-shadow:inset -1px 0 0 rgba(20,20,20,.12)}
+.loader__bars i:nth-child(2){background:#F4D2DC;transition-delay:.07s}
+.loader__bars i:nth-child(3){background:#2A44D6;transition-delay:.14s}
+.loader__bars i:nth-child(4){background:#D3281F;transition-delay:.21s}
+.loader__bars b{position:absolute;left:14px;top:16px;font:500 12px/1 H,Arial,sans-serif;opacity:0;transition:opacity .3s .55s}
+.loader__bars i:nth-child(3) b,.loader__bars i:nth-child(4) b{color:#F2EFE7}
+.loader.bars .loader__bars i{transform:scaleY(1)}
+.loader.bars .loader__bars b{opacity:1}
+.loader.drop .loader__bars i{transform:scaleY(0);transform-origin:50% 0;transition-duration:.7s}
+.loader.drop .loader__bars i:nth-child(1){transition-delay:.21s}.loader.drop .loader__bars i:nth-child(2){transition-delay:.14s}
+.loader.drop .loader__bars i:nth-child(3){transition-delay:.07s}.loader.drop .loader__bars i:nth-child(4){transition-delay:0s}
+.loader.drop .loader__bars b{opacity:0;transition:opacity .15s}
+.loader__end{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px}
+.loader__mark{position:relative;width:min(240px,54vw)}
+.loader__mark svg{display:block;width:100%;height:auto;fill:#141414;clip-path:inset(100% 0 0 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.loader__stop{position:absolute;right:-.62em;bottom:.02em;width:14px;height:14px;font-size:22px;border-radius:50%;background:#D3281F;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.loader__end p{margin:0;width:min(240px,54vw);display:flex;justify-content:space-between;font:500 11px/1 H,Arial,sans-serif;color:#141414;opacity:0;transition:opacity .4s .25s}
+.loader.mark .loader__mark svg{clip-path:inset(0 0 0 0)}
+.loader.mark .loader__end p{opacity:.7}
+.loader.stop .loader__stop{transform:scale(1)}
 .loader.out .loader__end{transform:translateY(-6vh);transition:transform .95s cubic-bezier(.7,0,.2,1)}
-@media (min-width:901px){.loader__stage{width:360px;height:250px}.loader__end svg,.loader__end p{width:260px}}
+@media (min-width:901px){.loader__mark,.loader__end p{width:280px}.loader__stop{width:16px;height:16px}}

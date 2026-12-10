@@ -68,7 +68,7 @@
     matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches && open) setMenu(false); });
   }
 
-  if (!hasGsap) { root.classList.remove('gsap'); return; }
+  if (!hasGsap) { root.classList.remove('gsap'); window.__motionReadyResolve && window.__motionReadyResolve(); return; }
   gsap.registerPlugin(ScrollTrigger, SplitText);
 
   // the page changes colour as you scroll, easing from one section's ground to the next
@@ -96,6 +96,7 @@
     }));
   }
 
+  if (reduce) window.__motionReadyResolve && window.__motionReadyResolve();
   const mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     const ease = 'expo.out';
@@ -162,6 +163,7 @@
       });
 
       ScrollTrigger.refresh();
+      window.__motionReadyResolve && window.__motionReadyResolve();
     });
   });
 })();
