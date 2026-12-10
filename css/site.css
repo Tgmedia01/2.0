@@ -515,3 +515,30 @@ body{background:var(--paper);color:var(--ink)}
   .h3s .slot{top:11vh;width:34vw;height:calc(34vw * .3208)}
   .h3s .quote,.h3s .room{width:auto}
 }
+
+/* no decorative icons: plain text only */
+.mock__url::before{content:none}
+.live{display:none}
+
+/* thumb-sized tap areas on phones: 44px tall without changing how anything looks */
+@media (max-width:900px){
+  .bar{align-items:center;padding-top:8px;padding-bottom:8px}
+  .bar__logo,.bar__menu{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+  .bar__menu{justify-content:flex-end;padding-left:16px}
+}
+@media (max-width:700px){
+  .foot__cols nav{gap:0}
+  .foot__cols a,.menu__foot a,.more,.visit{display:inline-flex;align-items:center;min-height:44px}
+  .h4s .more{bottom:8vh}
+}
+@media (max-width:700px){
+  .head:has(.portrait){min-height:96svh}
+  .head .portrait{left:auto;right:var(--m);top:15vh;bottom:auto;height:36vh;width:54vw}
+  .head:has(.portrait) .title{bottom:auto;top:55vh}
+  .head:has(.portrait) .strap{bottom:auto;top:calc(55vh + 20vw)}
+  .contact .photo{top:44vh;bottom:auto;right:var(--m);width:44vw;height:26vh}
+  .contact .reach{bottom:5vh}
+}
+@media (max-width:700px) and (max-height:780px){
+  .contact .photo{top:38vh;height:20vh;width:36vw}
+}
