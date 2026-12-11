@@ -1,7 +1,1 @@
-/* Sections outside the full screens reveal once, as they come into view. */
-(() => {
-  const els = document.querySelectorAll('[data-reveal]');
-  if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
-  els.forEach((e) => io.observe(e));
-})();
+(()=>{const t=document.querySelectorAll("[data-reveal]");if(!("IntersectionObserver"in window)){t.forEach(e=>e.classList.add("in"));return}const s=new IntersectionObserver(e=>e.forEach(r=>{r.isIntersecting&&(r.target.classList.add("in"),s.unobserve(r.target))}),{threshold:.15});t.forEach(e=>s.observe(e))})();
