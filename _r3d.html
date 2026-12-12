@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:transparent}</style></head><body>
+<script type="module">
+import * as THREE from 'three';
+import { SVGLoader } from './js/addons/SVGLoader.js';
+const MAT = {
+plaster: { color: '#ECE7DE', metalness: 0, roughness: .92, clearcoat: 0, env: .8 },
+lacquer: { color: '#D41E0C', metalness: 0, roughness: .2, clearcoat: 1, env: .9 },
+chrome: { color: '#f2f2f2', metalness: 1, roughness: .12, clearcoat: 0, env: 1.25 },
+rubber: { color: '#151515', metalness: 0, roughness: .72, clearcoat: .08, env: .4 },
+mint: { color: '#3FC1BB', metalness: 0, roughness: .2, clearcoat: 1, env: .9 },
+lemon: { color: '#FED141', metalness: 0, roughness: .22, clearcoat: 1, env: .9 },
+cobalt: { color: '#2A44D6', metalness: 0, roughness: .25, clearcoat: 1, env: .9 },
+blush: { color: '#F4D2DC', metalness: 0, roughness: .5, clearcoat: .4, env: .8 },
+};
+const W = 1000, H = 560;
+const canvas = document.createElement('canvas'); document.body.appendChild(canvas);
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false); renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+renderer.setClearColor(0x000000, 0);
+const scene = new THREE.Scene();
+const camera = new THREE.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, -1e6, 1e6);
+const pmrem = new THREE.PMREMGenerator(renderer);
+const ec = document.createElement('canvas'); ec.width = 1024; ec.height = 512;
+const g = ec.getContext('2d'), sky = g.createLinearGradient(0, 0, 0, 512);
+[[0, '#ffffff'], [.35, '#d8d5cf'], [.52, '#b4b0a9'], [.6, '#2a2826'], [.7, '#121110'], [1, '#7a756e']].forEach(([o, c]) => sky.addColorStop(o, c));
+g.fillStyle = sky; g.fillRect(0, 0, 1024, 512); g.fillStyle = '#fff'; g.fillRect(120, 70, 260, 170); g.fillRect(700, 130, 140, 60);
+const et = new THREE.CanvasTexture(ec); et.mapping = THREE.EquirectangularReflectionMapping; et.colorSpace = THREE.SRGBColorSpace;
+scene.environment = pmrem.fromEquirectangular(et).texture;
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-500, 700, 900); scene.add(key);
+const hemi = new THREE.HemisphereLight(0xffffff, new THREE.Color('#EFEFEF'), .55); scene.add(hemi);
+const rim = new THREE.DirectionalLight(0xffffff, .5); rim.position.set(700, -200, 300); scene.add(rim);
+scene.add(new THREE.AmbientLight(0xffffff, .12));
+const mat = new THREE.MeshPhysicalMaterial({ side: THREE.DoubleSide });
+const data = new SVGLoader().parse(await (await fetch('img/tgm.svg')).text());
+const inner = new THREE.Group();
+data.paths.forEach((p) => SVGLoader.createShapes(p).forEach((sh) => inner.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 30, bevelEnabled: true, bevelThickness: 4, bevelSize: 2.2, bevelSegments: 6, curveSegments: 24 }), mat))));
+inner.scale.set(1, -1, 1);
+const c = new THREE.Box3().setFromObject(inner).getCenter(new THREE.Vector3()); inner.position.set(-c.x, -c.y, -c.z);
+const mark = new THREE.Group(); mark.add(inner); scene.add(mark); mark.scale.setScalar(2.2);
+window.shot = (m, rx, ry, rz) => {
+const A = MAT[m]; mat.color.set(A.color); mat.metalness = A.metalness; mat.roughness = A.roughness; mat.clearcoat = A.clearcoat; mat.envMapIntensity = A.env; mat.needsUpdate = true;
+mark.rotation.set(rx, ry, rz); renderer.render(scene, camera); return canvas.toDataURL('image/png');
+};
+window.ready = true;
+</script></body></html>
