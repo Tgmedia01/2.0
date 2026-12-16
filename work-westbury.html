@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Westbury Music — TGMEDIA</title>
 <meta name="description" content="Westbury Music: Website update. Brand by Anti Ordinary. Independent music publisher, since 1984.">
-<meta name="theme-color" content="#EFEFEF">
+<meta name="theme-color" content="#E9E9E7">
 <link rel="canonical" href="https://tgmedia.uk/work-westbury">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TGMEDIA">
@@ -81,7 +81,7 @@
 <div><h2>Pages</h2><nav aria-label="Footer"><a href="/work">Work</a><a href="/about">About</a><a href="/contact">Contact</a></nav></div>
 <div><h2>Say hello</h2><a href="mailto:hello@tgmedia.uk">hello@tgmedia.uk</a><p>Warwick, working everywhere.</p></div>
 <div><h2>Colophon</h2><p>Set in Inter Tight. The 3D mark is drawn live in three.js. Built by hand. No templates were harmed.</p></div>
-<div><h2>TGMEDIA</h2><p>Independent Creative and Art Director. TGMEDIA since 2019.</p></div>
+<div><h2>TGMEDIA</h2><p>Identity and launch studio for culture brands. Led by Tom since 2019.</p></div>
 </div>
 <p class="foot__status"><span data-status>In the studio. Say hello.</span></p>
 </footer>
@@ -92,5 +92,11 @@
 <script src="js/gsap/SplitText.min.js"></script>
 <script src="js/motion.js"></script>
 <script type="module" src="js/object.js"></script>
+<nav class="rv" aria-label="Review: choose a design"><a href="https://tgmedia-review-a.vercel.app/"><b>A</b><span> Before mint</span></a><a href="https://tgmedia-review-b.vercel.app/" aria-current="page"><b>B</b><span> Mint</span></a><a href="https://tgmedia-review-c.vercel.app/"><b>C</b><span> New</span></a><a href="https://tgmedia-review-d.vercel.app/"><b>D</b><span> Experimental</span></a><a href="https://tgmedia-review-e.vercel.app/"><b>E</b><span> Art-directed</span></a><a href="https://tgmedia-review-f.vercel.app/"><b>F</b><span> Index</span></a><a href="https://tgmedia-review-g.vercel.app/"><b>G</b><span> Refined</span></a></nav>
+<style>.rv{position:fixed;left:12px;bottom:12px;z-index:9999;display:flex;gap:2px;padding:3px;background:#141414;border:1px solid #333;border-radius:999px;font:500 12px/1 Arial,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.rv a{color:#E9E9E7;text-decoration:none;padding:8px 10px;border-radius:999px;white-space:nowrap}.rv a b{font-weight:700}
+.rv a[aria-current]{background:#E9E9E7;color:#141414}.rv a:not([aria-current]):hover{background:#2a2a2a}
+@media (max-width:860px){.rv a span{display:none}.rv a{padding:8px 11px}}</style>
+<script>document.querySelectorAll('.rv a').forEach(a=>{a.href=a.href.replace(/\/$/,'')+location.pathname})</script>
 </body>
 </html>
