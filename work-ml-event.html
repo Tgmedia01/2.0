@@ -49,11 +49,11 @@
 <a class="bar__logo" href="/" aria-label="TGMEDIA, home"><svg viewBox="0 0 381.79 122.47" aria-hidden="true"><use href="#tgm"/></svg></a>
 <p class="bar__what">Creative and<br>Art Director</p>
 <p class="bar__time">Warwick<br><time data-clock>&nbsp;</time></p>
-<nav class="bar__nav" aria-label="Main"><a href="/work" aria-current=page>Work</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+<nav class="bar__nav" aria-label="Main"><a href="/work" aria-current=page>Work</a><a href="/about">About</a><a href="/journal">Journal</a><a href="/contact">Contact</a></nav>
 <button class="bar__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="bar__menu-open">Menu</span><span class="bar__menu-close">Close</span></button>
 </header>
 <div class="menu" id="menu" hidden>
-<nav aria-label="Menu"><ol class="menu__list"><li><a href="/work" aria-current=page><span>01</span>Work</a></li><li><a href="/about"><span>02</span>About</a></li><li><a href="/contact"><span>03</span>Contact</a></li></ol></nav>
+<nav aria-label="Menu"><ol class="menu__list"><li><a href="/work" aria-current=page><span>01</span>Work</a></li><li><a href="/about"><span>02</span>About</a></li><li><a href="/journal"><span>03</span>Journal</a></li><li><a href="/contact"><span>04</span>Contact</a></li></ol></nav>
 <div class="menu__foot"><a href="mailto:hello@tgmedia.uk">hello@tgmedia.uk</a><p>Warwick, <time data-clock>&nbsp;</time>. <span data-status>In the studio.</span></p></div>
 </div>
 <main id="main">
@@ -73,15 +73,15 @@
 <div class="sections"><div class="rise"><h2>The brief</h2><p>Weddings, corporate nights and a photo booth, for couples and planners who have seen every DJ site going.</p></div><div class="rise"><h2>The idea</h2><p>Dark and calm, like the room after the first dance. Deep navy and one sky-blue accent. Gold was the obvious choice, so it went.</p></div><div class="rise"><h2>The pages</h2><p>Home, Weddings, Corporate, Photo Booth, FAQs and Contact.</p></div><div class="rise"><h2>The build</h2><p>Next.js, Tailwind and Framer Motion, deployed on Vercel.</p></div></div>
 <a class="visit" href="https://mlevententertainment.com" rel="noopener">Visit the site</a>
 </section>
-<a class="next" data-bg="blush" href="/work-purple-granite"><span>Next</span><b>Purple Granite</b></a>
+<a class="next" style="--nb:#4C1E47;--nf:#F3EAF0" href="/work-purple-granite"><span>Next</span><b>Purple Granite</b></a>
 </main>
 <footer class="foot" data-bg="paper">
 <a class="foot__big" href="/contact">What are you up to?</a>
 <div class="foot__cols">
-<div><h2>Pages</h2><nav aria-label="Footer"><a href="/work">Work</a><a href="/about">About</a><a href="/contact">Contact</a></nav></div>
+<div><h2>Pages</h2><nav aria-label="Footer"><a href="/work">Work</a><a href="/about">About</a><a href="/journal">Journal</a><a href="/contact">Contact</a></nav></div>
 <div><h2>Say hello</h2><a href="mailto:hello@tgmedia.uk">hello@tgmedia.uk</a><p>Warwick, working everywhere.</p></div>
-<div><h2>Colophon</h2><p>Set in Inter Tight. The 3D mark is drawn live in three.js. Built by hand. No templates were harmed.</p></div>
-<div><h2>TGMEDIA</h2><p>Independent Creative and Art Director. TGMEDIA since 2019.</p></div>
+<div><h2>Colophon</h2><p>Set in Inter Tight. The 3D mark is drawn live in three.js. Built by hand.</p></div>
+<div><h2>TGMEDIA</h2><p>Tom, independent creative and art director. Working as TGMEDIA since 2019.</p></div>
 </div>
 <p class="foot__status"><span data-status>In the studio. Say hello.</span></p>
 </footer>
@@ -92,5 +92,11 @@
 <script src="js/gsap/SplitText.min.js"></script>
 <script src="js/motion.js"></script>
 <script type="module" src="js/object.js"></script>
+<nav class="rv" aria-label="Review: choose a design"><a href="https://tgmedia-review-a.vercel.app/"><b>A</b><span> Before mint</span></a><a href="https://tgmedia-review-b.vercel.app/"><b>B</b><span> Mint</span></a><a href="https://tgmedia-review-c.vercel.app/"><b>C</b><span> New</span></a><a href="https://tgmedia-review-d.vercel.app/"><b>D</b><span> Experimental</span></a><a href="https://tgmedia-review-e.vercel.app/"><b>E</b><span> Art-directed</span></a><a href="https://tgmedia-review-f.vercel.app/"><b>F</b><span> Index</span></a><a href="https://tgmedia-review-g.vercel.app/" aria-current="page"><b>G</b><span> Refined</span></a></nav>
+<style>.rv{position:fixed;left:12px;bottom:12px;z-index:9999;display:flex;gap:2px;padding:3px;background:#141414;border:1px solid #333;border-radius:999px;font:500 12px/1 Arial,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.rv a{color:#E9E9E7;text-decoration:none;padding:8px 10px;border-radius:999px;white-space:nowrap}.rv a b{font-weight:700}
+.rv a[aria-current]{background:#E9E9E7;color:#141414}.rv a:not([aria-current]):hover{background:#2a2a2a}
+@media (max-width:860px){.rv a span{display:none}.rv a{padding:8px 11px}}</style>
+<script>document.querySelectorAll('.rv a').forEach(a=>{a.href=a.href.replace(/\/$/,'')+location.pathname})</script>
 </body>
 </html>
